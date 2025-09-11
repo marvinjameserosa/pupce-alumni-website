@@ -44,7 +44,7 @@ export default function Home() {
   const slides = [
     {
       title: "Welcome to the",
-      subtitle: "PUP College of Engineering Alumni Network",
+      subtitle: "PUP CE Alumni Network",
       description:
         "Connect with fellow graduates, access career opportunities, and stay engaged with the Polytechnic University of the Philippines College of Engineering community.",
       primaryButton: "Join Alumni Network",
@@ -73,27 +73,27 @@ export default function Home() {
 
   const alumniOfficers = [
     {
-      name: "Dr. Maria Santos",
+      name: "Dr. Manuel M. Muhi",
       position: "President",
-      year: "Class of 1995",
+      year: "Class of 19**",
       image: "/api/placeholder/150/150",
     },
     {
-      name: "Eng. John Cruz",
+      name: "Dr. Remedios G. Ado",
       position: "Vice President",
-      year: "Class of 1998",
+      year: "Class of 19**",
       image: "/api/placeholder/150/150",
     },
     {
-      name: "Arch. Ana Rodriguez",
+      name: "Engr. ****",
       position: "Secretary",
-      year: "Class of 2000",
+      year: "Class of 20**",
       image: "/api/placeholder/150/150",
     },
     {
-      name: "Eng. Carlos Mendoza",
+      name: "Engr. ****",
       position: "Treasurer",
-      year: "Class of 1997",
+      year: "Class of 19**",
       image: "/api/placeholder/150/150",
     },
   ];
@@ -135,7 +135,7 @@ export default function Home() {
     { year: "Class of 2019", count: 55, image: "/api/placeholder/300/200" },
   ];
 
-  const handleRegistration = (e) => {
+  const handleRegistration = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     alert(
       "Registration submitted! You'll receive a confirmation email shortly."
