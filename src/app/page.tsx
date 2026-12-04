@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,13 +12,16 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   ArrowRight,
+  Award,
+  BookOpen,
   Bot,
   Calendar,
   ExternalLink,
+  FlaskConical,
   GraduationCap,
+  HeartHandshake,
   Image as ImageIcon,
   Mail,
   MapPin,
@@ -30,7 +34,6 @@ import {
 } from "lucide-react";
 
 export default function Home() {
-  const [showRegistration, setShowRegistration] = useState(false);
   const [showChat, setShowChat] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [chatMessages, setChatMessages] = useState([
@@ -71,8 +74,8 @@ export default function Home() {
       title: "Alumni Directory",
       description:
         "Reconnect with classmates from Civil, Mechanical, Electrical, Electronics, Computer, Chemical, and Industrial Engineering.",
+      href: "/under-construction",
       action: "Register to access",
-      onClick: () => setShowRegistration(true),
     },
     {
       title: "Homecomings and Seminars",
@@ -88,6 +91,27 @@ export default function Home() {
       href: "https://www.pup.edu.ph/layag",
       external: true,
       action: "Read Layag Magazine",
+    },
+  ];
+
+  const givingPriorities = [
+    {
+      title: "Engineering Student Scholarships",
+      description:
+        "Provide stipends, textbooks, and licensure review assistance for deserving Iskolar ng Bayan engineering students.",
+      icon: "scholarship",
+    },
+    {
+      title: "Laboratory and Equipment Modernization",
+      description:
+        "Upgrade instructional laboratories, testing rigs, and computing facilities across all College of Engineering departments.",
+      icon: "lab",
+    },
+    {
+      title: "Research and National Competitions",
+      description:
+        "Back student design teams, faculty research, and engineering capstone projects addressing Philippine infrastructure needs.",
+      icon: "research",
     },
   ];
 
@@ -180,13 +204,15 @@ export default function Home() {
     },
   ];
 
-  const handleRegistration = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    alert(
-      "Registration submitted! You'll receive a confirmation email shortly."
-    );
-    setShowRegistration(false);
-  };
+  const navItems = [
+    { label: "Community", href: "/under-construction" },
+    { label: "Giving", href: "/under-construction" },
+    { label: "Programs & Events", href: "/under-construction" },
+    { label: "Officers", href: "/under-construction" },
+    { label: "Heritage", href: "/under-construction" },
+    { label: "Batch Archive", href: "/under-construction" },
+    { label: "Contact", href: "/under-construction" },
+  ];
 
   const handleChatSend = () => {
     if (chatInput.trim()) {
@@ -231,18 +257,18 @@ export default function Home() {
             </span>
           </div>
           <div className="flex items-center gap-5 font-semibold">
-            <button
-              onClick={() => setShowRegistration(true)}
-              className="hover:text-accent-ink transition-colors cursor-pointer"
+            <Link
+              href="/under-construction"
+              className="hover:text-accent-ink transition-colors"
             >
               Community login
-            </button>
-            <button
-              onClick={() => setShowRegistration(true)}
-              className="text-gold-soft hover:text-accent-ink transition-colors cursor-pointer"
+            </Link>
+            <Link
+              href="/under-construction"
+              className="text-gold-soft hover:text-accent-ink transition-colors"
             >
               Register
-            </button>
+            </Link>
           </div>
         </div>
       </div>
@@ -251,7 +277,7 @@ export default function Home() {
       <header className="bg-paper sticky top-0 z-40 border-b border-rule">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
-            <a href="#" className="flex items-center gap-3.5 group">
+            <Link href="/" className="flex items-center gap-3.5 group">
               <Image
                 src="/logo.png"
                 alt="Polytechnic University of the Philippines Seal"
@@ -267,55 +293,28 @@ export default function Home() {
                   College of Engineering
                 </p>
               </div>
-            </a>
+            </Link>
 
-            {/* Desktop Primary Navigation */}
+            {/* Desktop Primary Navigation (all routed to /under-construction for now) */}
             <nav
               aria-label="Primary"
-              className="hidden lg:flex items-center gap-7 text-sm font-semibold text-ink"
+              className="hidden lg:flex items-center gap-6 text-sm font-semibold text-ink"
             >
-              <a
-                href="#community"
-                className="hover:text-accent transition-colors py-1 border-b-2 border-transparent hover:border-accent"
-              >
-                Community
-              </a>
-              <a
-                href="#updates"
-                className="hover:text-accent transition-colors py-1 border-b-2 border-transparent hover:border-accent"
-              >
-                Programs &amp; Events
-              </a>
-              <a
-                href="#officers"
-                className="hover:text-accent transition-colors py-1 border-b-2 border-transparent hover:border-accent"
-              >
-                Officers
-              </a>
-              <a
-                href="#timeline"
-                className="hover:text-accent transition-colors py-1 border-b-2 border-transparent hover:border-accent"
-              >
-                Heritage
-              </a>
-              <a
-                href="#gallery"
-                className="hover:text-accent transition-colors py-1 border-b-2 border-transparent hover:border-accent"
-              >
-                Batch Archive
-              </a>
-              <a
-                href="#contact"
-                className="hover:text-accent transition-colors py-1 border-b-2 border-transparent hover:border-accent"
-              >
-                Contact
-              </a>
-              <Button
-                onClick={() => setShowRegistration(true)}
-                className="bg-accent hover:bg-accent-dark text-accent-ink rounded-none px-5 py-2.5 text-sm font-semibold cursor-pointer"
+              {navItems.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className="hover:text-accent transition-colors py-1 border-b-2 border-transparent hover:border-accent"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <Link
+                href="/under-construction"
+                className="inline-flex items-center justify-center bg-accent hover:bg-accent-dark text-accent-ink rounded-none px-5 py-2.5 text-sm font-semibold transition-colors"
               >
                 Register now
-              </Button>
+              </Link>
             </nav>
 
             {/* Mobile Menu Button */}
@@ -336,57 +335,23 @@ export default function Home() {
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
           <div className="lg:hidden bg-paper-2 border-t border-rule px-4 py-5 space-y-3 text-sm font-semibold">
-            <a
-              href="#community"
+            {navItems.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block py-2 text-ink hover:text-accent"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link
+              href="/under-construction"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-ink hover:text-accent"
-            >
-              Community
-            </a>
-            <a
-              href="#updates"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-ink hover:text-accent"
-            >
-              Programs &amp; Events
-            </a>
-            <a
-              href="#officers"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-ink hover:text-accent"
-            >
-              Officers
-            </a>
-            <a
-              href="#timeline"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-ink hover:text-accent"
-            >
-              Heritage
-            </a>
-            <a
-              href="#gallery"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-ink hover:text-accent"
-            >
-              Batch Archive
-            </a>
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-ink hover:text-accent"
-            >
-              Contact
-            </a>
-            <Button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setShowRegistration(true);
-              }}
-              className="w-full bg-accent hover:bg-accent-dark text-accent-ink rounded-none text-sm font-semibold py-3"
+              className="block w-full text-center bg-accent hover:bg-accent-dark text-accent-ink rounded-none text-sm font-semibold py-3 transition-colors"
             >
               Register now
-            </Button>
+            </Link>
           </div>
         )}
       </header>
@@ -416,22 +381,19 @@ export default function Home() {
                         {slide.description}
                       </p>
                       <div className="flex flex-col sm:flex-row gap-4">
-                        <Button
-                          size="lg"
-                          onClick={() => setShowRegistration(true)}
-                          className="bg-gold hover:bg-gold-hover text-ink font-semibold rounded-none px-8 py-6 text-sm cursor-pointer"
+                        <Link
+                          href="/under-construction"
+                          className="inline-flex items-center justify-center bg-gold hover:bg-gold-hover text-ink font-semibold rounded-none px-8 py-3.5 text-sm transition-colors"
                         >
-                          {slide.primaryButton}
+                          <span>{slide.primaryButton}</span>
                           <ArrowRight className="w-4 h-4 ml-2" />
-                        </Button>
-                        <Button
-                          variant="outline"
-                          size="lg"
-                          onClick={() => setShowRegistration(true)}
-                          className="bg-transparent border border-accent-ink/70 text-accent-ink hover:bg-paper hover:text-accent-dark rounded-none px-8 py-6 text-sm font-semibold cursor-pointer"
+                        </Link>
+                        <Link
+                          href="/under-construction"
+                          className="inline-flex items-center justify-center bg-transparent border border-accent-ink/70 text-accent-ink hover:bg-paper hover:text-accent-dark rounded-none px-8 py-3.5 text-sm font-semibold transition-colors"
                         >
                           {slide.secondaryButton}
-                        </Button>
+                        </Link>
                       </div>
                     </div>
                   </div>
@@ -461,24 +423,24 @@ export default function Home() {
                       {pillar.description}
                     </p>
                   </div>
-                  {pillar.onClick ? (
-                    <button
-                      onClick={pillar.onClick}
-                      className="inline-flex items-center text-sm font-semibold text-accent hover:text-accent-dark group cursor-pointer"
-                    >
-                      <span>{pillar.action}</span>
-                      <ArrowRight className="w-4 h-4 ml-2 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform" />
-                    </button>
-                  ) : (
+                  {pillar.external ? (
                     <a
                       href={pillar.href}
-                      target={pillar.external ? "_blank" : undefined}
-                      rel={pillar.external ? "noopener noreferrer" : undefined}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center text-sm font-semibold text-accent hover:text-accent-dark group"
                     >
                       <span>{pillar.action}</span>
                       <ArrowRight className="w-4 h-4 ml-2 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform" />
                     </a>
+                  ) : (
+                    <Link
+                      href={pillar.href}
+                      className="inline-flex items-center text-sm font-semibold text-accent hover:text-accent-dark group"
+                    >
+                      <span>{pillar.action}</span>
+                      <ArrowRight className="w-4 h-4 ml-2 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform" />
+                    </Link>
                   )}
                 </div>
               ))}
@@ -486,8 +448,93 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Harvard-style Giving Section with PUP Engineering Branding */}
+        <section id="giving" className="py-20 bg-paper border-b border-rule">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+              <div className="lg:col-span-5 bg-accent-deep text-accent-ink p-8 sm:p-10 border-t-4 border-gold">
+                <div className="inline-flex items-center gap-2 text-gold-soft mb-5">
+                  <HeartHandshake className="w-5 h-5" />
+                  <span className="text-sm font-semibold">
+                    Giving to PUP Engineering
+                  </span>
+                </div>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-accent-ink leading-snug mb-4">
+                  Support Future Iskolar ng Bayan Engineers
+                </h2>
+                <p className="text-sm sm:text-base text-accent-ink/90 leading-relaxed mb-8">
+                  Your support strengthens scholarships, modernizes engineering
+                  laboratories, and expands hands-on research opportunities for
+                  PUP College of Engineering students.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Link
+                    href="/under-construction"
+                    className="inline-flex items-center justify-center bg-gold hover:bg-gold-hover text-ink font-semibold px-6 py-3 text-sm transition-colors"
+                  >
+                    <span>Make a gift</span>
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Link>
+                  <Link
+                    href="/under-construction"
+                    className="inline-flex items-center justify-center border border-accent-ink/60 text-accent-ink hover:bg-paper hover:text-accent-dark font-semibold px-6 py-3 text-sm transition-colors"
+                  >
+                    Ways to give
+                  </Link>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 space-y-6">
+                <div className="border-b border-rule pb-5">
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink mb-2">
+                    Where Your Gift Makes an Impact
+                  </h2>
+                  <p className="text-sm text-ink-2">
+                    Every contribution directly advances teaching, student
+                    access, and applied engineering at Sta. Mesa.
+                  </p>
+                </div>
+
+                <div className="divide-y divide-rule border-b border-rule">
+                  {givingPriorities.map((priority, idx) => (
+                    <div
+                      key={idx}
+                      className="py-6 flex items-start gap-4 justify-between"
+                    >
+                      <div className="w-10 h-10 bg-paper-2 border border-rule flex items-center justify-center shrink-0 mt-0.5">
+                        {priority.icon === "scholarship" ? (
+                          <BookOpen className="w-5 h-5 text-accent" />
+                        ) : priority.icon === "lab" ? (
+                          <FlaskConical className="w-5 h-5 text-accent" />
+                        ) : (
+                          <Award className="w-5 h-5 text-accent" />
+                        )}
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="font-display text-lg font-bold text-ink mb-1.5">
+                          {priority.title}
+                        </h3>
+                        <p className="text-sm text-ink-2 leading-relaxed">
+                          {priority.description}
+                        </p>
+                      </div>
+                      <Link
+                        href="/under-construction"
+                        aria-label={`Learn more about ${priority.title}`}
+                        className="text-accent hover:text-accent-dark shrink-0 mt-1"
+                      >
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Latest Updates */}
-        <section id="updates" className="py-20 bg-paper">
+        <section id="updates" className="py-20 bg-paper-2 border-b border-rule">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-rule pb-6 mb-12 gap-4">
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
@@ -528,13 +575,13 @@ export default function Home() {
                     </p>
                   </div>
                   <div className="mt-6 pt-4 border-t border-rule/60">
-                    <button
-                      onClick={() => setShowRegistration(true)}
-                      className="text-sm font-semibold text-ink hover:text-accent inline-flex items-center cursor-pointer"
+                    <Link
+                      href="/under-construction"
+                      className="text-sm font-semibold text-ink hover:text-accent inline-flex items-center"
                     >
                       <span>Learn more</span>
                       <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-                    </button>
+                    </Link>
                   </div>
                 </article>
               ))}
@@ -543,10 +590,7 @@ export default function Home() {
         </section>
 
         {/* Alumni Officers Section */}
-        <section
-          id="officers"
-          className="py-20 bg-paper-2 border-y border-rule"
-        >
+        <section id="officers" className="py-20 bg-paper border-b border-rule">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-14">
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mb-4">
@@ -559,9 +603,9 @@ export default function Home() {
               {alumniOfficers.map((officer, index) => (
                 <div
                   key={index}
-                  className="bg-paper border border-rule p-8 hover:border-accent transition-colors"
+                  className="bg-paper-2 border border-rule p-8 hover:border-accent transition-colors"
                 >
-                  <div className="w-20 h-20 mb-5 rounded-full bg-accent border-4 border-paper-2 outline outline-1 outline-gold/60 flex items-center justify-center">
+                  <div className="w-20 h-20 mb-5 rounded-full bg-accent border-4 border-paper outline outline-1 outline-gold/60 flex items-center justify-center">
                     <User className="w-9 h-9 text-accent-ink/90" />
                   </div>
                   <h3 className="font-display text-lg font-bold text-ink mb-1">
@@ -578,7 +622,7 @@ export default function Home() {
         </section>
 
         {/* Our Journey Through Time */}
-        <section id="timeline" className="py-20 bg-paper">
+        <section id="timeline" className="py-20 bg-paper-2 border-b border-rule">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-16">
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mb-4">
@@ -605,7 +649,7 @@ export default function Home() {
                           isLeft ? "md:pr-8 md:text-right" : "md:pl-8 md:text-left"
                         }`}
                       >
-                        <div className="border border-rule bg-paper-2 p-6 hover:border-accent transition-colors">
+                        <div className="border border-rule bg-paper p-6 hover:border-accent transition-colors">
                           <div
                             className={`flex items-center gap-3 mb-2 ${
                               isLeft ? "md:justify-end" : "md:justify-start"
@@ -625,7 +669,7 @@ export default function Home() {
                         </div>
                       </div>
 
-                      <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-accent border-4 border-paper ring-1 ring-gold" />
+                      <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-accent border-4 border-paper-2 ring-1 ring-gold" />
                     </div>
                   );
                 })}
@@ -635,10 +679,7 @@ export default function Home() {
         </section>
 
         {/* Batch Photos Archive */}
-        <section
-          id="gallery"
-          className="py-20 bg-paper-2 border-t border-rule"
-        >
+        <section id="gallery" className="py-20 bg-paper">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-rule pb-6 mb-12 gap-4">
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
@@ -652,10 +693,10 @@ export default function Home() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {batchPhotos.map((batch, index) => (
-                <div
+                <Link
                   key={index}
-                  onClick={() => setShowRegistration(true)}
-                  className="group bg-paper border border-rule overflow-hidden cursor-pointer hover:border-accent transition-colors"
+                  href="/under-construction"
+                  className="group bg-paper-2 border border-rule overflow-hidden hover:border-accent transition-colors block"
                 >
                   <div className="h-48 bg-accent-deep relative flex items-center justify-center overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-br from-accent/80 to-accent-deep motion-safe:group-hover:scale-105 motion-safe:transition-transform motion-safe:duration-500" />
@@ -677,7 +718,7 @@ export default function Home() {
                     </div>
                     <GraduationCap className="w-5 h-5 text-accent/70" />
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
@@ -695,13 +736,12 @@ export default function Home() {
                 Engineering reunions, career fairs, and mentorship opportunities.
               </p>
             </div>
-            <Button
-              size="lg"
-              onClick={() => setShowRegistration(true)}
-              className="bg-gold hover:bg-gold-hover text-ink font-semibold rounded-none px-10 py-6 text-sm shrink-0 cursor-pointer"
+            <Link
+              href="/under-construction"
+              className="inline-flex items-center justify-center bg-gold hover:bg-gold-hover text-ink font-semibold rounded-none px-10 py-4 text-sm shrink-0 transition-colors"
             >
               Register as an alumnus
-            </Button>
+            </Link>
           </div>
         </section>
       </main>
@@ -744,36 +784,36 @@ export default function Home() {
               </h4>
               <ul className="space-y-2.5 text-sm">
                 <li>
-                  <a
-                    href="#updates"
+                  <Link
+                    href="/under-construction"
+                    className="hover:text-gold-soft transition-colors"
+                  >
+                    Giving
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/under-construction"
                     className="hover:text-gold-soft transition-colors"
                   >
                     Programs &amp; Events
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="#officers"
+                  <Link
+                    href="/under-construction"
                     className="hover:text-gold-soft transition-colors"
                   >
                     Alumni Officers
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="#timeline"
-                    className="hover:text-gold-soft transition-colors"
-                  >
-                    Heritage &amp; Timeline
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#gallery"
+                  <Link
+                    href="/under-construction"
                     className="hover:text-gold-soft transition-colors"
                   >
                     Batch Archive
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -861,125 +901,6 @@ export default function Home() {
           </div>
         </div>
       </footer>
-
-      {/* Alumni Registration Modal */}
-      {showRegistration && (
-        <div className="fixed inset-0 bg-surface-dark/70 flex items-center justify-center z-50 p-4">
-          <div className="bg-paper w-full max-w-md max-h-[90vh] overflow-y-auto border-t-4 border-accent">
-            <div className="p-6 border-b border-rule flex items-start justify-between">
-              <div>
-                <h2 className="font-display text-2xl font-bold text-ink">
-                  Alumni Registration
-                </h2>
-                <p className="text-xs text-muted mt-1">
-                  PUP College of Engineering Alumni Network
-                </p>
-              </div>
-              <button
-                onClick={() => setShowRegistration(false)}
-                aria-label="Close registration modal"
-                className="p-1 text-muted hover:text-ink cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <div className="p-6">
-              <form onSubmit={handleRegistration} className="space-y-4">
-                <div className="space-y-1.5">
-                  <Label htmlFor="fullName">Full Name</Label>
-                  <Input
-                    id="fullName"
-                    placeholder="Enter your full name"
-                    className="rounded-none"
-                    required
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="email">Email Address</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder="Enter your email"
-                    className="rounded-none"
-                    required
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="phone">Phone Number</Label>
-                  <Input
-                    id="phone"
-                    type="tel"
-                    placeholder="Enter your phone number"
-                    className="rounded-none"
-                    required
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="graduationYear">Graduation Year</Label>
-                  <Input
-                    id="graduationYear"
-                    type="number"
-                    placeholder="e.g., 2020"
-                    className="rounded-none"
-                    required
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="program">Engineering Program</Label>
-                  <select
-                    id="program"
-                    className="w-full h-9 px-3 border border-rule bg-transparent text-sm rounded-none focus:outline-none focus:ring-1 focus:ring-accent"
-                    required
-                  >
-                    <option value="">Select your program</option>
-                    <option value="Civil Engineering">Civil Engineering</option>
-                    <option value="Mechanical Engineering">
-                      Mechanical Engineering
-                    </option>
-                    <option value="Electrical Engineering">
-                      Electrical Engineering
-                    </option>
-                    <option value="Electronics Engineering">
-                      Electronics Engineering
-                    </option>
-                    <option value="Computer Engineering">
-                      Computer Engineering
-                    </option>
-                    <option value="Chemical Engineering">
-                      Chemical Engineering
-                    </option>
-                    <option value="Industrial Engineering">
-                      Industrial Engineering
-                    </option>
-                  </select>
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="currentJob">Current Position / Company</Label>
-                  <Input
-                    id="currentJob"
-                    placeholder="Enter your current job"
-                    className="rounded-none"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="linkedin">LinkedIn Profile (Optional)</Label>
-                  <Input
-                    id="linkedin"
-                    placeholder="https://linkedin.com/in/yourprofile"
-                    className="rounded-none"
-                  />
-                </div>
-                <Button
-                  type="submit"
-                  className="w-full bg-accent hover:bg-accent-dark text-accent-ink rounded-none text-sm font-semibold py-5 cursor-pointer"
-                >
-                  Submit registration
-                </Button>
-              </form>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Alumni Assistant Chat Widget */}
       <div className="fixed bottom-5 right-5 z-50">
