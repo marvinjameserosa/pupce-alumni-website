@@ -1,20 +1,29 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cinzel, Libre_Baskerville, Open_Sans } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const openSans = Open_Sans({
+  variable: "--font-open-sans",
   subsets: ["latin"],
+  weight: ["300", "400", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const libreBaskerville = Libre_Baskerville({
+  variable: "--font-libre-baskerville",
   subsets: ["latin"],
+  weight: ["400", "700"],
+});
+
+const cinzel = Cinzel({
+  variable: "--font-cinzel",
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Welcome to the PUP Engineering Alumni Network",
-  description: "A PUPCE Alumni website",
+  title: "PUP College of Engineering Alumni Network | Polytechnic University of the Philippines",
+  description:
+    "Reconnect with the Polytechnic University of the Philippines College of Engineering community through our alumni directory, programs, events, stories, and career network.",
 };
 
 export default function RootLayout({
@@ -23,9 +32,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${openSans.variable} ${libreBaskerville.variable} ${cinzel.variable} scroll-smooth`}
+      suppressHydrationWarning
+    >
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className="font-sans antialiased bg-white text-[#1e1e1e]"
         suppressHydrationWarning
       >
         {children}
