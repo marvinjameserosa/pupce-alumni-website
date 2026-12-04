@@ -321,7 +321,7 @@ export default function Home() {
 
       <main id="main-content" className="flex-1">
         {/* Full-Viewport High-Contrast Editorial Hero */}
-        <section className="relative bg-accent-deep text-accent-ink overflow-hidden min-h-[calc(100svh-104px)] flex items-stretch">
+        <section className="relative bg-accent text-accent-ink overflow-hidden min-h-[calc(100svh-104px)] flex items-stretch">
           <Carousel
             className="w-full relative flex-1 flex flex-col justify-end"
             opts={{ align: "start", loop: true }}
@@ -585,7 +585,7 @@ export default function Home() {
       {/* Deep Charcoal 3-Column Footer */}
       <footer
         id="contact"
-        className="bg-surface-darker text-surface-dark-ink border-t-4 border-gold"
+        className="bg-surface-darker text-surface-dark-ink border-t border-rule/15"
       >
         <div className="max-w-[1140px] mx-auto px-4 sm:px-6 py-14">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
