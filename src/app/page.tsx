@@ -231,24 +231,24 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-paper text-ink flex flex-col">
-      {/* Utility Top Bar with PUP Institutional Links */}
-      <div className="bg-surface-dark text-surface-dark-ink text-xs border-b border-rule/15">
+      {/* Utility Top Bar with PUP Maroon Bar and Darker Maroon Action Tabs */}
+      <div className="bg-accent text-accent-ink text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
           <div className="flex items-center gap-5">
             <a
               href="https://www.pup.edu.ph"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-accent-ink transition-colors inline-flex items-center gap-1"
+              className="hover:text-gold-soft transition-colors inline-flex items-center gap-1"
             >
               pup.edu.ph
-              <ExternalLink className="w-3 h-3 opacity-70" />
+              <ExternalLink className="w-3 h-3 opacity-75" />
             </a>
             <a
               href="https://www.pup.edu.ph/layag"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 hover:text-accent-ink transition-colors"
+              className="hidden sm:inline-flex items-center gap-1 hover:text-gold-soft transition-colors"
             >
               Layag Magazine
             </a>
@@ -256,16 +256,16 @@ export default function Home() {
               The Country&apos;s 1st PolytechnicU
             </span>
           </div>
-          <div className="flex items-center gap-5 font-semibold">
+          <div className="flex items-stretch h-full font-medium">
             <Link
               href="/under-construction"
-              className="hover:text-accent-ink transition-colors"
+              className="bg-accent-dark hover:bg-accent-deep px-5 flex items-center border-r border-accent-ink/15 transition-colors"
             >
               Community login
             </Link>
             <Link
               href="/under-construction"
-              className="text-gold-soft hover:text-accent-ink transition-colors"
+              className="bg-accent-dark hover:bg-accent-deep px-5 flex items-center transition-colors"
             >
               Register
             </Link>
