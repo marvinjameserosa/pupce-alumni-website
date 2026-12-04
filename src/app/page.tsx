@@ -8,8 +8,6 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Input } from "@/components/ui/input";
 import {
@@ -356,8 +354,6 @@ export default function Home() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-accent-dark hover:bg-accent text-accent-ink border border-accent-ink/30 rounded-card h-9 w-9" />
-            <CarouselNext className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-accent-dark hover:bg-accent text-accent-ink border border-accent-ink/30 rounded-card h-9 w-9" />
           </Carousel>
         </section>
 
@@ -542,14 +538,9 @@ export default function Home() {
         {/* Batch Photos Archive */}
         <section id="gallery" className="py-14 sm:py-16 bg-paper border-t border-rule">
           <div className="max-w-[1140px] mx-auto px-4 sm:px-6">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-8">
-              <h2 className="font-display text-2xl font-bold text-ink">
-                Batch Photos
-              </h2>
-              <p className="text-xs text-muted">
-                Recent graduating classes of the College of Engineering
-              </p>
-            </div>
+            <h2 className="font-display text-2xl font-bold text-ink mb-8">
+              Batch Photos
+            </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {batchPhotos.map((batch, index) => (
