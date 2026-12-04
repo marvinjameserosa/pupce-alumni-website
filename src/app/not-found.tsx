@@ -110,7 +110,7 @@ export default function NotFound() {
               </li>
               <li>
                 <Link
-                  href="/#giving"
+                  href="/under-construction"
                   className="text-accent underline hover:text-accent-dark"
                 >
                   Giving to PUP College of Engineering

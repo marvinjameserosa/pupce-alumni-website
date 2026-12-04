@@ -14,14 +14,9 @@ import {
 import { Input } from "@/components/ui/input";
 import {
   ArrowRight,
-  Award,
-  BookOpen,
   Bot,
-  Calendar,
   ExternalLink,
-  FlaskConical,
   GraduationCap,
-  HeartHandshake,
   Image as ImageIcon,
   Mail,
   MapPin,
@@ -94,27 +89,6 @@ export default function Home() {
     },
   ];
 
-  const givingPriorities = [
-    {
-      title: "Engineering Student Scholarships",
-      description:
-        "Provide stipends, textbooks, and licensure review assistance for deserving Iskolar ng Bayan engineering students.",
-      icon: "scholarship",
-    },
-    {
-      title: "Laboratory and Equipment Modernization",
-      description:
-        "Upgrade instructional laboratories, testing rigs, and computing facilities across all College of Engineering departments.",
-      icon: "lab",
-    },
-    {
-      title: "Research and National Competitions",
-      description:
-        "Back student design teams, faculty research, and engineering capstone projects addressing Philippine infrastructure needs.",
-      icon: "research",
-    },
-  ];
-
   const alumniOfficers = [
     {
       name: "Dr. Manuel M. Muhi",
@@ -180,27 +154,58 @@ export default function Home() {
     { year: "Class of 2019", count: 55 },
   ];
 
-  const latestUpdates = [
+  const stories = [
     {
-      date: "March 08, 2025",
-      category: "Event",
-      title: "2025 Career Fest (Part 1)",
-      description:
-        "Join us for our annual career festival featuring top engineering employers, industry leaders, and networking opportunities.",
+      date: "March 8, 2025",
+      title: "Recent Graduates on Giving Back to PUP Engineering",
+      excerpt:
+        "Alumni from recent graduating batches share why they mentor graduating seniors and support laboratory upgrades across the College of Engineering.",
+      label: "Community",
     },
     {
       date: "November 11, 2024",
-      category: "Workshop",
-      title: "Labor Laws and Standards Orientation",
-      description:
-        "Comprehensive online orientation covering current labor laws, professional ethics, and workplace standards for engineers.",
+      title: "Building Stronger Bridges Between Campus and Industry",
+      excerpt:
+        "PUP College of Engineering alumni and faculty convened to align technical workshops, internships, and licensure preparation with modern engineering practice.",
+      label: "Academics",
     },
     {
       date: "June 13, 2024",
-      category: "Career",
+      title: "Three Decades of Iskolar ng Bayan Engineers",
+      excerpt:
+        "Reflecting on thirty years since the first engineering graduation, alumni leaders look at how PUP engineers continue to serve communities nationwide.",
+      label: "Heritage",
+    },
+  ];
+
+  const programsAndEvents = [
+    {
+      month: "Mar",
+      day: "08",
+      meta: "Sta. Mesa, Manila | Career Event",
+      title: "2025 Career Fest (Part 1)",
+      host: "PUP College of Engineering Alumni Association",
+    },
+    {
+      month: "Nov",
+      day: "11",
+      meta: "Online | Workshop",
+      title: "Labor Laws and Standards Orientation",
+      host: "PUPCE Career Services Committee",
+    },
+    {
+      month: "Jun",
+      day: "13",
+      meta: "Sta. Mesa, Manila | Career Talk",
       title: "Career Development Talk 2024",
-      description:
-        "Professional development session focusing on emerging industry trends and long-term career advancement strategies.",
+      host: "PUP College of Engineering Alumni Network",
+    },
+    {
+      month: "Oct",
+      day: "18",
+      meta: "Sta. Mesa, Manila | Reunion",
+      title: "Annual Engineering Alumni Homecoming",
+      host: "PUP College of Engineering",
     },
   ];
 
@@ -448,143 +453,125 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Harvard-style Giving Section with PUP Engineering Branding */}
-        <section id="giving" className="py-20 bg-paper border-b border-rule">
+        {/* Harvard-style Stories & Programs and Events 2-Column Editorial Section */}
+        <section id="updates" className="py-20 bg-paper border-b border-rule">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-              <div className="lg:col-span-5 bg-accent-deep text-accent-ink p-8 sm:p-10 border-t-4 border-gold">
-                <div className="inline-flex items-center gap-2 text-gold-soft mb-5">
-                  <HeartHandshake className="w-5 h-5" />
-                  <span className="text-sm font-semibold">
-                    Giving to PUP Engineering
-                  </span>
-                </div>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-accent-ink leading-snug mb-4">
-                  Support Future Iskolar ng Bayan Engineers
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+              {/* Left Column: Stories */}
+              <div className="lg:col-span-6">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink mb-9">
+                  Stories
                 </h2>
-                <p className="text-sm sm:text-base text-accent-ink/90 leading-relaxed mb-8">
-                  Your support strengthens scholarships, modernizes engineering
-                  laboratories, and expands hands-on research opportunities for
-                  PUP College of Engineering students.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <Link
-                    href="/under-construction"
-                    className="inline-flex items-center justify-center bg-gold hover:bg-gold-hover text-ink font-semibold px-6 py-3 text-sm transition-colors"
-                  >
-                    <span>Make a gift</span>
-                    <ArrowRight className="w-4 h-4 ml-2" />
-                  </Link>
-                  <Link
-                    href="/under-construction"
-                    className="inline-flex items-center justify-center border border-accent-ink/60 text-accent-ink hover:bg-paper hover:text-accent-dark font-semibold px-6 py-3 text-sm transition-colors"
-                  >
-                    Ways to give
-                  </Link>
-                </div>
-              </div>
 
-              <div className="lg:col-span-7 space-y-6">
-                <div className="border-b border-rule pb-5">
-                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink mb-2">
-                    Where Your Gift Makes an Impact
-                  </h2>
-                  <p className="text-sm text-ink-2">
-                    Every contribution directly advances teaching, student
-                    access, and applied engineering at Sta. Mesa.
-                  </p>
-                </div>
-
-                <div className="divide-y divide-rule border-b border-rule">
-                  {givingPriorities.map((priority, idx) => (
-                    <div
-                      key={idx}
-                      className="py-6 flex items-start gap-4 justify-between"
+                <div className="space-y-9">
+                  {stories.map((story, index) => (
+                    <article
+                      key={index}
+                      className="grid grid-cols-[110px_minmax(0,1fr)] sm:grid-cols-[150px_minmax(0,1fr)] gap-5 items-start"
                     >
-                      <div className="w-10 h-10 bg-paper-2 border border-rule flex items-center justify-center shrink-0 mt-0.5">
-                        {priority.icon === "scholarship" ? (
-                          <BookOpen className="w-5 h-5 text-accent" />
-                        ) : priority.icon === "lab" ? (
-                          <FlaskConical className="w-5 h-5 text-accent" />
-                        ) : (
-                          <Award className="w-5 h-5 text-accent" />
-                        )}
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-display text-lg font-bold text-ink mb-1.5">
-                          {priority.title}
-                        </h3>
-                        <p className="text-sm text-ink-2 leading-relaxed">
-                          {priority.description}
-                        </p>
-                      </div>
                       <Link
                         href="/under-construction"
-                        aria-label={`Learn more about ${priority.title}`}
-                        className="text-accent hover:text-accent-dark shrink-0 mt-1"
+                        aria-label={story.title}
+                        className="block aspect-square bg-accent-deep border border-rule overflow-hidden group"
                       >
-                        <ArrowRight className="w-4 h-4" />
+                        <div className="w-full h-full bg-gradient-to-br from-accent to-accent-deep flex flex-col items-center justify-center p-3 text-center motion-safe:group-hover:scale-105 motion-safe:transition-transform motion-safe:duration-500">
+                          <Image
+                            src="/logo.png"
+                            alt="PUP Seal"
+                            width={36}
+                            height={36}
+                            className="opacity-90 mb-2"
+                          />
+                          <span className="text-xs text-gold-soft font-semibold">
+                            {story.label}
+                          </span>
+                        </div>
                       </Link>
-                    </div>
+
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-muted mb-1.5">
+                          {story.date}
+                        </p>
+                        <h3 className="font-display text-lg sm:text-xl font-bold text-ink leading-snug mb-2">
+                          <Link
+                            href="/under-construction"
+                            className="hover:text-accent transition-colors"
+                          >
+                            {story.title}
+                          </Link>
+                        </h3>
+                        <p className="text-sm text-ink-2 leading-relaxed">
+                          {story.excerpt}
+                        </p>
+                      </div>
+                    </article>
                   ))}
                 </div>
+
+                <div className="mt-10">
+                  <Link
+                    href="/under-construction"
+                    className="inline-flex items-center justify-center border border-accent text-accent hover:bg-accent hover:text-accent-ink font-semibold px-6 py-2.5 text-sm transition-colors"
+                  >
+                    View all stories
+                  </Link>
+                </div>
               </div>
-            </div>
-          </div>
-        </section>
 
-        {/* Latest Updates */}
-        <section id="updates" className="py-20 bg-paper-2 border-b border-rule">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-rule pb-6 mb-12 gap-4">
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
-                Latest Updates
-              </h2>
-              <a
-                href="https://www.pup.edu.ph"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center text-sm font-semibold text-accent hover:underline"
-              >
-                <span>All PUP news</span>
-                <ArrowRight className="w-4 h-4 ml-1.5" />
-              </a>
-            </div>
+              {/* Right Column: Programs & Events */}
+              <div className="lg:col-span-6">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink mb-9">
+                  Programs &amp; Events
+                </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {latestUpdates.map((item, index) => (
-                <article
-                  key={index}
-                  className="border border-rule bg-paper p-7 flex flex-col justify-between hover:border-accent/60 transition-colors"
-                >
-                  <div>
-                    <div className="flex items-center justify-between text-xs mb-4">
-                      <span className="font-semibold text-accent">
-                        {item.category}
-                      </span>
-                      <span className="text-muted inline-flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-gold" />
-                        {item.date}
-                      </span>
-                    </div>
-                    <h3 className="font-display text-xl font-bold text-ink mb-3 leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-ink-2 leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                  <div className="mt-6 pt-4 border-t border-rule/60">
-                    <Link
-                      href="/under-construction"
-                      className="text-sm font-semibold text-ink hover:text-accent inline-flex items-center"
+                <div className="space-y-8">
+                  {programsAndEvents.map((event, index) => (
+                    <article
+                      key={index}
+                      className="grid grid-cols-[52px_minmax(0,1fr)] gap-5 items-start"
                     >
-                      <span>Learn more</span>
-                      <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-                    </Link>
-                  </div>
-                </article>
-              ))}
+                      <div className="text-center pt-0.5">
+                        <p className="text-xs font-semibold text-muted leading-none mb-1">
+                          {event.month}
+                        </p>
+                        <p className="text-2xl sm:text-3xl font-bold text-ink leading-none num">
+                          {event.day}
+                        </p>
+                      </div>
+
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-accent mb-1">
+                          {event.meta}
+                        </p>
+                        <h3 className="font-display text-lg sm:text-xl font-bold text-ink leading-snug mb-1.5">
+                          <Link
+                            href="/under-construction"
+                            className="hover:text-accent transition-colors"
+                          >
+                            {event.title}
+                          </Link>
+                        </h3>
+                        <p className="text-sm text-ink-2">{event.host}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+
+                <div className="mt-10 flex flex-wrap gap-3">
+                  <Link
+                    href="/under-construction"
+                    className="inline-flex items-center justify-center border border-accent text-accent hover:bg-accent hover:text-accent-ink font-semibold px-5 py-2.5 text-sm transition-colors"
+                  >
+                    View all upcoming events
+                  </Link>
+                  <Link
+                    href="/under-construction"
+                    className="inline-flex items-center justify-center border border-accent text-accent hover:bg-accent hover:text-accent-ink font-semibold px-5 py-2.5 text-sm transition-colors"
+                  >
+                    View featured programs
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </section>
