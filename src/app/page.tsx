@@ -15,6 +15,8 @@ import { Input } from "@/components/ui/input";
 import {
   Bot,
   GraduationCap,
+  Mail,
+  MapPin,
   Menu,
   MessageCircle,
   Send,
@@ -275,6 +277,12 @@ export default function Home() {
                 {item.label}
               </Link>
             ))}
+            <Link
+              href="/under-construction"
+              className="inline-flex items-center justify-center bg-accent hover:bg-accent-dark text-accent-ink rounded-card px-4 py-2 text-xs font-semibold transition-colors"
+            >
+              Register now
+            </Link>
           </nav>
 
           <button
@@ -302,30 +310,20 @@ export default function Home() {
                 {item.label}
               </Link>
             ))}
+            <Link
+              href="/under-construction"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block w-full text-center bg-accent hover:bg-accent-dark text-accent-ink rounded-card text-xs font-semibold py-2.5 mt-2 transition-colors"
+            >
+              Register now
+            </Link>
           </div>
         )}
       </header>
 
       <main id="main-content" className="flex-1">
-        {/* Full-Viewport Editorial Hero (Harvard Alumni pattern) */}
-        <section className="relative bg-surface-darker text-accent-ink overflow-hidden min-h-[calc(100svh-104px)] flex items-stretch">
-          <Image
-            src="/hero/campus-walkway.jpg"
-            alt="Campus architectural walkway"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-surface-darker/92 via-surface-darker/55 to-surface-darker/30"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-surface-darker/80 via-surface-darker/35 to-transparent"
-          />
-
+        {/* Full-Viewport High-Contrast Editorial Hero */}
+        <section className="relative bg-accent-deep text-accent-ink overflow-hidden min-h-[calc(100svh-104px)] flex items-stretch">
           <Carousel
             className="w-full relative flex-1 flex flex-col justify-end"
             opts={{ align: "start", loop: true }}
@@ -333,24 +331,24 @@ export default function Home() {
             <CarouselContent>
               {slides.map((slide, index) => (
                 <CarouselItem key={index}>
-                  <div className="max-w-[1140px] mx-auto px-4 sm:px-6 min-h-[calc(100svh-104px)] flex items-end pb-14 sm:pb-20 pt-24">
+                  <div className="max-w-[1140px] mx-auto px-4 sm:px-6 min-h-[calc(100svh-104px)] flex items-center py-16">
                     <div className="max-w-2xl">
-                      <h1 className="font-display text-3xl sm:text-5xl font-normal leading-[1.15] text-accent-ink mb-4">
+                      <h1 className="font-display text-3xl sm:text-5xl font-normal leading-[1.18] text-accent-ink mb-5">
                         {slide.title}
                       </h1>
-                      <p className="text-sm sm:text-base text-accent-ink/90 leading-relaxed mb-7 max-w-xl">
+                      <p className="text-sm sm:text-base text-accent-ink/90 leading-relaxed mb-8 max-w-xl">
                         {slide.description}
                       </p>
                       <div className="flex flex-wrap gap-3">
                         <Link
                           href="/under-construction"
-                          className="inline-flex items-center justify-center bg-accent hover:bg-accent-dark text-accent-ink border border-accent-ink/25 rounded-card px-5 py-2.5 text-xs font-semibold transition-colors"
+                          className="inline-flex items-center justify-center bg-paper hover:bg-paper-2 text-accent-deep rounded-card px-5 py-2.5 text-xs font-semibold transition-colors"
                         >
                           {slide.primaryButton}
                         </Link>
                         <Link
                           href="/under-construction"
-                          className="inline-flex items-center justify-center bg-surface-darker/50 border border-accent-ink/70 text-accent-ink hover:bg-paper hover:text-ink rounded-card px-5 py-2.5 text-xs font-semibold transition-colors"
+                          className="inline-flex items-center justify-center bg-transparent border border-accent-ink/75 text-accent-ink hover:bg-paper hover:text-accent-deep rounded-card px-5 py-2.5 text-xs font-semibold transition-colors"
                         >
                           {slide.secondaryButton}
                         </Link>
@@ -360,8 +358,8 @@ export default function Home() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-surface-darker/60 hover:bg-accent text-accent-ink border border-accent-ink/30 rounded-card h-9 w-9" />
-            <CarouselNext className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-surface-darker/60 hover:bg-accent text-accent-ink border border-accent-ink/30 rounded-card h-9 w-9" />
+            <CarouselPrevious className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-accent-dark hover:bg-accent text-accent-ink border border-accent-ink/30 rounded-card h-9 w-9" />
+            <CarouselNext className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-accent-dark hover:bg-accent text-accent-ink border border-accent-ink/30 rounded-card h-9 w-9" />
           </Carousel>
         </section>
 
@@ -586,116 +584,158 @@ export default function Home() {
         </section>
       </main>
 
-      {/* Harvard-style 3-Column Dark Charcoal Footer */}
+      {/* Dark Institutional Footer with PUP Gold Border */}
       <footer
         id="contact"
-        className="bg-surface-dark text-surface-dark-ink border-t border-rule/15"
+        className="bg-surface-darker text-surface-dark-ink border-t-4 border-gold"
       >
-        <div className="max-w-[1140px] mx-auto px-4 sm:px-6 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div className="max-w-[1140px] mx-auto px-4 sm:px-6 py-14">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             <div>
-              <h2 className="font-display text-base font-bold text-accent-ink mb-4">
-                Connect
-              </h2>
-              <ul className="divide-y divide-rule/15 text-xs text-surface-dark-muted">
-                <li className="py-2.5">
-                  <a
-                    href="https://www.facebook.com/groups/pupalumni"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-accent-ink transition-colors"
+              <div className="flex items-center gap-3 mb-4">
+                <Image
+                  src="/logo.png"
+                  alt="PUP Logo"
+                  width={44}
+                  height={44}
+                  className="shrink-0"
+                />
+                <div>
+                  <h3 className="font-wordmark text-base font-bold text-accent-ink">
+                    PUP Alumni Network
+                  </h3>
+                  <p className="text-xs text-gold-soft">
+                    College of Engineering
+                  </p>
+                </div>
+              </div>
+              <p className="text-sm text-surface-dark-muted leading-relaxed">
+                Connecting engineering graduates and fostering lifelong
+                relationships within the Polytechnic University of the
+                Philippines community.
+              </p>
+            </div>
+
+            <div>
+              <h4 className="text-sm font-semibold text-accent-ink mb-4">
+                Quick links
+              </h4>
+              <ul className="space-y-2.5 text-sm">
+                <li>
+                  <Link
+                    href="/under-construction"
+                    className="hover:text-gold-soft transition-colors"
                   >
-                    Alumni Facebook Group
-                  </a>
+                    Giving
+                  </Link>
                 </li>
-                <li className="py-2.5">
-                  <a
-                    href="https://www.pup.edu.ph/layag"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-accent-ink transition-colors"
+                <li>
+                  <Link
+                    href="/under-construction"
+                    className="hover:text-gold-soft transition-colors"
                   >
-                    Layag Magazine
-                  </a>
+                    Programs &amp; Events
+                  </Link>
                 </li>
-                <li className="py-2.5">
-                  <a
-                    href="https://www.pup.edu.ph"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-accent-ink transition-colors"
+                <li>
+                  <Link
+                    href="/under-construction"
+                    className="hover:text-gold-soft transition-colors"
                   >
-                    PUP Official Website
-                  </a>
+                    Alumni Officers
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/under-construction"
+                    className="hover:text-gold-soft transition-colors"
+                  >
+                    Batch Archive
+                  </Link>
                 </li>
               </ul>
             </div>
 
             <div>
-              <h2 className="font-display text-base font-bold text-accent-ink mb-4">
-                Get Help
-              </h2>
-              <ul className="divide-y divide-rule/15 text-xs text-surface-dark-muted">
-                <li className="py-2.5">
+              <h4 className="text-sm font-semibold text-accent-ink mb-4">
+                Resources
+              </h4>
+              <ul className="space-y-2.5 text-sm">
+                <li>
                   <a
-                    href="mailto:alumni@pup.edu.ph"
-                    className="hover:text-accent-ink transition-colors"
+                    href="https://www.facebook.com/groups/pupalumni"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-gold-soft transition-colors"
                   >
-                    Contact the Alumni Desk (alumni@pup.edu.ph)
+                    Alumni Facebook Group
                   </a>
                 </li>
-                <li className="py-2.5">
-                  <Link
-                    href="/under-construction"
-                    className="hover:text-accent-ink transition-colors"
+                <li>
+                  <a
+                    href="https://www.pup.edu.ph/layag"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-gold-soft transition-colors"
                   >
-                    Alumni Registration
-                  </Link>
+                    Layag Magazine
+                  </a>
                 </li>
-                <li className="py-2.5">
+                <li>
+                  <a
+                    href="https://www.pup.edu.ph"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-gold-soft transition-colors"
+                  >
+                    PUP Official Website
+                  </a>
+                </li>
+                <li>
                   <button
                     onClick={() => setShowChat(true)}
-                    className="hover:text-accent-ink transition-colors cursor-pointer"
+                    className="hover:text-gold-soft transition-colors cursor-pointer"
                   >
-                    Open Alumni Assistant
+                    Alumni Support
                   </button>
                 </li>
               </ul>
             </div>
 
             <div>
-              <h2 className="font-display text-base font-bold text-accent-ink mb-4">
-                About This Site
-              </h2>
-              <ul className="divide-y divide-rule/15 text-xs text-surface-dark-muted">
-                <li className="py-2.5">
-                  <span>Polytechnic University of the Philippines</span>
-                </li>
-                <li className="py-2.5">
-                  <span>College of Engineering, Sta. Mesa, Manila</span>
-                </li>
-                <li className="py-2.5">
+              <h4 className="text-sm font-semibold text-accent-ink mb-4">
+                Contact
+              </h4>
+              <ul className="space-y-3 text-sm text-surface-dark-muted">
+                <li className="flex items-start gap-2.5">
+                  <MapPin className="w-4 h-4 text-gold-soft shrink-0 mt-0.5" />
                   <span>
-                    &copy; {new Date().getFullYear()} PUP College of Engineering
-                    Alumni Network
+                    Polytechnic University of the Philippines
+                    <br />
+                    College of Engineering, Sta. Mesa, Manila
                   </span>
                 </li>
-                <li className="py-2.5">
-                  <span>
-                    Temporary hero photo:{" "}
-                    <a
-                      href="https://commons.wikimedia.org/wiki/File:University_of_North_Texas_September_2015_40_(pedestrian_bridge).jpg"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline hover:text-accent-ink"
-                    >
-                      Michael Barera
-                    </a>{" "}
-                    (CC BY-SA 4.0)
-                  </span>
+                <li className="flex items-center gap-2.5">
+                  <Mail className="w-4 h-4 text-gold-soft shrink-0" />
+                  <a
+                    href="mailto:alumni@pup.edu.ph"
+                    className="hover:text-accent-ink transition-colors"
+                  >
+                    alumni@pup.edu.ph
+                  </a>
                 </li>
               </ul>
             </div>
+          </div>
+
+          <div className="border-t border-rule/15 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-surface-dark-muted">
+            <p>
+              &copy; {new Date().getFullYear()} PUP College of Engineering
+              Alumni Network. All rights reserved.
+            </p>
+            <p className="text-gold-soft font-wordmark">
+              Polytechnic University of the Philippines
+            </p>
           </div>
         </div>
       </footer>
