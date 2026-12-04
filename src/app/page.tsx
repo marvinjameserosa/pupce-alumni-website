@@ -307,38 +307,50 @@ export default function Home() {
       </header>
 
       <main id="main-content" className="flex-1">
-        {/* Restrained Editorial Hero */}
-        <section className="relative bg-surface-darker text-accent-ink overflow-hidden">
+        {/* Full-Viewport Editorial Hero (Harvard Alumni pattern) */}
+        <section className="relative bg-surface-darker text-accent-ink overflow-hidden min-h-[calc(100svh-104px)] flex items-stretch">
+          <Image
+            src="/hero/campus-walkway.jpg"
+            alt="Campus architectural walkway"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-surface-darker via-accent-deep/90 to-accent-dark/80"
+            className="absolute inset-0 bg-gradient-to-t from-surface-darker/92 via-surface-darker/55 to-surface-darker/30"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-surface-darker/80 via-surface-darker/35 to-transparent"
           />
 
           <Carousel
-            className="w-full relative"
+            className="w-full relative flex-1 flex flex-col justify-end"
             opts={{ align: "start", loop: true }}
           >
             <CarouselContent>
               {slides.map((slide, index) => (
                 <CarouselItem key={index}>
-                  <div className="max-w-[1140px] mx-auto px-4 sm:px-6 py-16 sm:py-20">
+                  <div className="max-w-[1140px] mx-auto px-4 sm:px-6 min-h-[calc(100svh-104px)] flex items-end pb-14 sm:pb-20 pt-24">
                     <div className="max-w-2xl">
-                      <h1 className="font-display text-3xl sm:text-4xl font-normal leading-[1.2] text-accent-ink mb-4">
+                      <h1 className="font-display text-3xl sm:text-5xl font-normal leading-[1.15] text-accent-ink mb-4">
                         {slide.title}
                       </h1>
-                      <p className="text-sm sm:text-base text-accent-ink/85 leading-relaxed mb-7 max-w-xl">
+                      <p className="text-sm sm:text-base text-accent-ink/90 leading-relaxed mb-7 max-w-xl">
                         {slide.description}
                       </p>
                       <div className="flex flex-wrap gap-3">
                         <Link
                           href="/under-construction"
-                          className="inline-flex items-center justify-center bg-accent hover:bg-accent-dark text-accent-ink border border-accent-ink/20 rounded-card px-5 py-2.5 text-xs font-semibold transition-colors"
+                          className="inline-flex items-center justify-center bg-accent hover:bg-accent-dark text-accent-ink border border-accent-ink/25 rounded-card px-5 py-2.5 text-xs font-semibold transition-colors"
                         >
                           {slide.primaryButton}
                         </Link>
                         <Link
                           href="/under-construction"
-                          className="inline-flex items-center justify-center bg-transparent border border-accent-ink/60 text-accent-ink hover:bg-paper hover:text-ink rounded-card px-5 py-2.5 text-xs font-semibold transition-colors"
+                          className="inline-flex items-center justify-center bg-surface-darker/50 border border-accent-ink/70 text-accent-ink hover:bg-paper hover:text-ink rounded-card px-5 py-2.5 text-xs font-semibold transition-colors"
                         >
                           {slide.secondaryButton}
                         </Link>
@@ -348,8 +360,8 @@ export default function Home() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-surface-darker/50 hover:bg-accent text-accent-ink border border-accent-ink/25 rounded-card h-9 w-9" />
-            <CarouselNext className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-surface-darker/50 hover:bg-accent text-accent-ink border border-accent-ink/25 rounded-card h-9 w-9" />
+            <CarouselPrevious className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-surface-darker/60 hover:bg-accent text-accent-ink border border-accent-ink/30 rounded-card h-9 w-9" />
+            <CarouselNext className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-surface-darker/60 hover:bg-accent text-accent-ink border border-accent-ink/30 rounded-card h-9 w-9" />
           </Carousel>
         </section>
 
@@ -666,6 +678,20 @@ export default function Home() {
                   <span>
                     &copy; {new Date().getFullYear()} PUP College of Engineering
                     Alumni Network
+                  </span>
+                </li>
+                <li className="py-2.5">
+                  <span>
+                    Temporary hero photo:{" "}
+                    <a
+                      href="https://commons.wikimedia.org/wiki/File:University_of_North_Texas_September_2015_40_(pedestrian_bridge).jpg"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline hover:text-accent-ink"
+                    >
+                      Michael Barera
+                    </a>{" "}
+                    (CC BY-SA 4.0)
                   </span>
                 </li>
               </ul>
