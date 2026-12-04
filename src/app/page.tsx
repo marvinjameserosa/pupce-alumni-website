@@ -319,7 +319,7 @@ export default function Home() {
 
       <main id="main-content" className="flex-1">
         {/* Full-Viewport High-Contrast Editorial Hero */}
-        <section className="relative bg-accent text-accent-ink overflow-hidden min-h-[calc(100svh-104px)] flex items-stretch">
+        <section className="relative bg-surface-dark text-accent-ink overflow-hidden min-h-[calc(100svh-104px)] flex items-stretch">
           <Carousel
             className="w-full relative flex-1 flex flex-col justify-end"
             opts={{ align: "start", loop: true }}
@@ -338,13 +338,13 @@ export default function Home() {
                       <div className="flex flex-wrap gap-3">
                         <Link
                           href="/under-construction"
-                          className="inline-flex items-center justify-center bg-paper hover:bg-paper-2 text-accent-deep rounded-card px-5 py-2.5 text-xs font-semibold transition-colors"
+                          className="inline-flex items-center justify-center bg-accent hover:bg-accent-dark text-accent-ink rounded-card px-5 py-2.5 text-xs font-semibold transition-colors"
                         >
                           {slide.primaryButton}
                         </Link>
                         <Link
                           href="/under-construction"
-                          className="inline-flex items-center justify-center bg-transparent border border-accent-ink/75 text-accent-ink hover:bg-paper hover:text-accent-deep rounded-card px-5 py-2.5 text-xs font-semibold transition-colors"
+                          className="inline-flex items-center justify-center bg-transparent border border-accent-ink/75 text-accent-ink hover:bg-paper hover:text-ink rounded-card px-5 py-2.5 text-xs font-semibold transition-colors"
                         >
                           {slide.secondaryButton}
                         </Link>
