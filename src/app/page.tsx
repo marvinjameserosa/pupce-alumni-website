@@ -44,7 +44,6 @@ export default function Home() {
 
   const slides = [
     {
-      kicker: "Polytechnic University of the Philippines · College of Engineering",
       title: "Welcome to the PUP CE Alumni Network",
       description:
         "Connect with fellow graduates, access career opportunities, and stay engaged with the Polytechnic University of the Philippines College of Engineering community.",
@@ -52,15 +51,13 @@ export default function Home() {
       secondaryButton: "Explore Directory",
     },
     {
-      kicker: "Lifelong Connection · The Country's 1st PolytechnicU",
       title: "Build Your Professional Network",
       description:
-        "Access our comprehensive alumni directory and connect with thousands of engineering graduates across industries, disciplines, and leadership roles worldwide.",
+        "Access our comprehensive alumni directory and connect with engineering graduates across industries, disciplines, and leadership roles worldwide.",
       primaryButton: "Browse Directory",
       secondaryButton: "Learn More",
     },
     {
-      kicker: "Career & Mentorship",
       title: "Advance Your Engineering Career",
       description:
         "Discover exclusive job opportunities, mentorship programs, and continuing professional development resources tailored for PUPCE engineering alumni.",
@@ -71,24 +68,21 @@ export default function Home() {
 
   const featuredPillars = [
     {
-      kicker: "COMMUNITY",
       title: "Alumni Directory",
       description:
         "Reconnect with classmates from Civil, Mechanical, Electrical, Electronics, Computer, Chemical, and Industrial Engineering.",
-      action: "Register to Access",
+      action: "Register to access",
       onClick: () => setShowRegistration(true),
     },
     {
-      kicker: "PROGRAMS & EVENTS",
-      title: "Homecomings & Seminars",
+      title: "Homecomings and Seminars",
       description:
         "Join annual career festivals, technical symposia, and batch reunions hosted by the College of Engineering.",
       href: "#updates",
-      action: "View Upcoming Events",
+      action: "View upcoming events",
     },
     {
-      kicker: "PUBLICATIONS",
-      title: "Layag Magazine & News",
+      title: "Layag Magazine and News",
       description:
         "Read official stories, research breakthroughs, and institutional updates from the Polytechnic University of the Philippines.",
       href: "https://www.pup.edu.ph/layag",
@@ -210,43 +204,42 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#1e1e1e] flex flex-col">
-      {/* Harvard-style Utility Top Bar with PUP Institutional Links */}
-      <div className="bg-[#1e1e1e] text-[#d4d4d4] text-xs border-b border-white/10">
+    <div className="min-h-screen bg-paper text-ink flex flex-col">
+      {/* Utility Top Bar with PUP Institutional Links */}
+      <div className="bg-surface-dark text-surface-dark-ink text-xs border-b border-rule/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
-          <div className="flex items-center space-x-5">
+          <div className="flex items-center gap-5">
             <a
               href="https://www.pup.edu.ph"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition-colors inline-flex items-center gap-1"
+              className="hover:text-accent-ink transition-colors inline-flex items-center gap-1"
             >
-              PUP.EDU.PH
+              pup.edu.ph
               <ExternalLink className="w-3 h-3 opacity-70" />
             </a>
             <a
               href="https://www.pup.edu.ph/layag"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 hover:text-white transition-colors"
+              className="hidden sm:inline-flex items-center gap-1 hover:text-accent-ink transition-colors"
             >
               Layag Magazine
             </a>
-            <span className="hidden md:inline text-white/30">|</span>
-            <span className="hidden md:inline text-[#e5c158] tracking-wide font-medium">
+            <span className="hidden md:inline text-gold-soft font-medium">
               The Country&apos;s 1st PolytechnicU
             </span>
           </div>
-          <div className="flex items-center space-x-5 font-semibold tracking-wide">
+          <div className="flex items-center gap-5 font-semibold">
             <button
               onClick={() => setShowRegistration(true)}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-accent-ink transition-colors cursor-pointer"
             >
-              Community Login
+              Community login
             </button>
             <button
               onClick={() => setShowRegistration(true)}
-              className="text-[#e5c158] hover:text-white transition-colors cursor-pointer"
+              className="text-gold-soft hover:text-accent-ink transition-colors cursor-pointer"
             >
               Register
             </button>
@@ -255,10 +248,10 @@ export default function Home() {
       </div>
 
       {/* Primary Institutional Navigation Header */}
-      <header className="bg-white sticky top-0 z-40 border-b border-[#e5e2dc] shadow-xs">
+      <header className="bg-paper sticky top-0 z-40 border-b border-rule">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
-            <a href="#" className="flex items-center space-x-3.5 group">
+            <a href="#" className="flex items-center gap-3.5 group">
               <Image
                 src="/logo.png"
                 alt="Polytechnic University of the Philippines Seal"
@@ -267,10 +260,10 @@ export default function Home() {
                 className="shrink-0"
               />
               <div className="leading-tight">
-                <p className="font-display text-sm sm:text-base font-bold tracking-wide text-[#800000] uppercase">
+                <p className="font-wordmark text-base font-bold text-accent">
                   PUP Alumni Network
                 </p>
-                <p className="text-xs sm:text-sm text-[#4a4a4a] font-normal">
+                <p className="text-sm text-ink-2 font-normal">
                   College of Engineering
                 </p>
               </div>
@@ -279,49 +272,49 @@ export default function Home() {
             {/* Desktop Primary Navigation */}
             <nav
               aria-label="Primary"
-              className="hidden lg:flex items-center space-x-7 text-sm font-semibold text-[#2d2d2d]"
+              className="hidden lg:flex items-center gap-7 text-sm font-semibold text-ink"
             >
               <a
                 href="#community"
-                className="hover:text-[#800000] transition-colors py-1 border-b-2 border-transparent hover:border-[#800000]"
+                className="hover:text-accent transition-colors py-1 border-b-2 border-transparent hover:border-accent"
               >
                 Community
               </a>
               <a
                 href="#updates"
-                className="hover:text-[#800000] transition-colors py-1 border-b-2 border-transparent hover:border-[#800000]"
+                className="hover:text-accent transition-colors py-1 border-b-2 border-transparent hover:border-accent"
               >
                 Programs &amp; Events
               </a>
               <a
                 href="#officers"
-                className="hover:text-[#800000] transition-colors py-1 border-b-2 border-transparent hover:border-[#800000]"
+                className="hover:text-accent transition-colors py-1 border-b-2 border-transparent hover:border-accent"
               >
                 Officers
               </a>
               <a
                 href="#timeline"
-                className="hover:text-[#800000] transition-colors py-1 border-b-2 border-transparent hover:border-[#800000]"
+                className="hover:text-accent transition-colors py-1 border-b-2 border-transparent hover:border-accent"
               >
                 Heritage
               </a>
               <a
                 href="#gallery"
-                className="hover:text-[#800000] transition-colors py-1 border-b-2 border-transparent hover:border-[#800000]"
+                className="hover:text-accent transition-colors py-1 border-b-2 border-transparent hover:border-accent"
               >
                 Batch Archive
               </a>
               <a
                 href="#contact"
-                className="hover:text-[#800000] transition-colors py-1 border-b-2 border-transparent hover:border-[#800000]"
+                className="hover:text-accent transition-colors py-1 border-b-2 border-transparent hover:border-accent"
               >
                 Contact
               </a>
               <Button
                 onClick={() => setShowRegistration(true)}
-                className="bg-[#800000] hover:bg-[#5c0000] text-white rounded-none px-5 py-2.5 text-xs uppercase tracking-wider font-semibold cursor-pointer"
+                className="bg-accent hover:bg-accent-dark text-accent-ink rounded-none px-5 py-2.5 text-sm font-semibold cursor-pointer"
               >
-                Register Now
+                Register now
               </Button>
             </nav>
 
@@ -329,7 +322,7 @@ export default function Home() {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle navigation menu"
-              className="lg:hidden p-2 text-[#1e1e1e] hover:text-[#800000] transition-colors"
+              className="lg:hidden p-2 text-ink hover:text-accent transition-colors"
             >
               {mobileMenuOpen ? (
                 <X className="w-6 h-6" />
@@ -342,46 +335,46 @@ export default function Home() {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#f7f6f2] border-t border-[#e5e2dc] px-4 py-5 space-y-3 text-sm font-semibold">
+          <div className="lg:hidden bg-paper-2 border-t border-rule px-4 py-5 space-y-3 text-sm font-semibold">
             <a
               href="#community"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-[#1e1e1e] hover:text-[#800000]"
+              className="block py-2 text-ink hover:text-accent"
             >
               Community
             </a>
             <a
               href="#updates"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-[#1e1e1e] hover:text-[#800000]"
+              className="block py-2 text-ink hover:text-accent"
             >
               Programs &amp; Events
             </a>
             <a
               href="#officers"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-[#1e1e1e] hover:text-[#800000]"
+              className="block py-2 text-ink hover:text-accent"
             >
               Officers
             </a>
             <a
               href="#timeline"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-[#1e1e1e] hover:text-[#800000]"
+              className="block py-2 text-ink hover:text-accent"
             >
               Heritage
             </a>
             <a
               href="#gallery"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-[#1e1e1e] hover:text-[#800000]"
+              className="block py-2 text-ink hover:text-accent"
             >
               Batch Archive
             </a>
             <a
               href="#contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-[#1e1e1e] hover:text-[#800000]"
+              className="block py-2 text-ink hover:text-accent"
             >
               Contact
             </a>
@@ -390,54 +383,43 @@ export default function Home() {
                 setMobileMenuOpen(false);
                 setShowRegistration(true);
               }}
-              className="w-full bg-[#800000] hover:bg-[#5c0000] text-white rounded-none uppercase tracking-wider text-xs py-3"
+              className="w-full bg-accent hover:bg-accent-dark text-accent-ink rounded-none text-sm font-semibold py-3"
             >
-              Register Now
+              Register now
             </Button>
           </div>
         )}
       </header>
 
       <main id="main-content" className="flex-1">
-        {/* Editorial Full-Bleed Hero Carousel (Harvard Alumni layout + PUP Maroon & Gold) */}
-        <section className="relative bg-[#3d0000] text-white overflow-hidden">
+        {/* Editorial Full-Bleed Hero Carousel */}
+        <section className="relative bg-accent-deep text-accent-ink overflow-hidden">
           <div
             aria-hidden="true"
-            className="absolute inset-0 opacity-10"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, rgba(255,255,255,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.18) 1px, transparent 1px)",
-              backgroundSize: "64px 64px",
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#2b0000]/95 via-[#5c0000]/85 to-[#800000]/75"
+            className="absolute inset-0 bg-gradient-to-r from-accent-deep via-accent-dark to-accent"
           />
 
-          <Carousel className="w-full relative" opts={{ align: "start", loop: true }}>
+          <Carousel
+            className="w-full relative"
+            opts={{ align: "start", loop: true }}
+          >
             <CarouselContent>
               {slides.map((slide, index) => (
                 <CarouselItem key={index}>
-                  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+                  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
                     <div className="max-w-3xl">
-                      <div className="flex items-center gap-3 mb-6">
-                        <span className="h-[2px] w-10 bg-[#c99700]" />
-                        <p className="text-xs sm:text-sm uppercase tracking-[0.18em] text-[#e5c158] font-semibold">
-                          {slide.kicker}
-                        </p>
-                      </div>
-                      <h1 className="font-serif text-3xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.15] tracking-tight text-white mb-6">
+                      <div className="h-1 w-14 bg-gold mb-6" />
+                      <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.15] text-accent-ink mb-6">
                         {slide.title}
                       </h1>
-                      <p className="text-base sm:text-lg text-[#f0e6e6] leading-relaxed mb-10 max-w-2xl font-light">
+                      <p className="text-base sm:text-lg text-accent-ink/90 leading-relaxed mb-9 max-w-2xl font-normal">
                         {slide.description}
                       </p>
                       <div className="flex flex-col sm:flex-row gap-4">
                         <Button
                           size="lg"
                           onClick={() => setShowRegistration(true)}
-                          className="bg-[#c99700] hover:bg-[#b08400] text-[#1e1e1e] font-bold rounded-none px-8 py-6 text-xs uppercase tracking-[0.14em] cursor-pointer"
+                          className="bg-gold hover:bg-gold-hover text-ink font-semibold rounded-none px-8 py-6 text-sm cursor-pointer"
                         >
                           {slide.primaryButton}
                           <ArrowRight className="w-4 h-4 ml-2" />
@@ -446,7 +428,7 @@ export default function Home() {
                           variant="outline"
                           size="lg"
                           onClick={() => setShowRegistration(true)}
-                          className="bg-transparent border border-white/70 text-white hover:bg-white hover:text-[#5c0000] rounded-none px-8 py-6 text-xs uppercase tracking-[0.14em] font-semibold cursor-pointer"
+                          className="bg-transparent border border-accent-ink/70 text-accent-ink hover:bg-paper hover:text-accent-dark rounded-none px-8 py-6 text-sm font-semibold cursor-pointer"
                         >
                           {slide.secondaryButton}
                         </Button>
@@ -456,49 +438,46 @@ export default function Home() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="hidden md:flex absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-10 bg-black/30 hover:bg-[#800000] text-white border border-white/30 rounded-none h-11 w-11" />
-            <CarouselNext className="hidden md:flex absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-10 bg-black/30 hover:bg-[#800000] text-white border border-white/30 rounded-none h-11 w-11" />
+            <CarouselPrevious className="hidden md:flex absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-10 bg-surface-dark/40 hover:bg-accent text-accent-ink border border-accent-ink/30 rounded-none h-11 w-11" />
+            <CarouselNext className="hidden md:flex absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-10 bg-surface-dark/40 hover:bg-accent text-accent-ink border border-accent-ink/30 rounded-none h-11 w-11" />
           </Carousel>
-          <div className="h-1.5 bg-[#c99700]" />
+          <div className="h-1.5 bg-gold" />
         </section>
 
-        {/* Harvard-style Editorial Pathways Strip */}
-        <section id="community" className="bg-[#f7f6f2] border-b border-[#e5e2dc]">
+        {/* Editorial Pathways Strip */}
+        <section id="community" className="bg-paper-2 border-b border-rule">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {featuredPillars.map((pillar, idx) => (
                 <div
                   key={idx}
-                  className="bg-white border-t-4 border-[#800000] p-8 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow"
+                  className="bg-paper border-t-4 border-accent p-8 flex flex-col justify-between"
                 >
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#800000] mb-3">
-                      {pillar.kicker}
-                    </p>
-                    <h2 className="font-serif text-xl font-bold text-[#1e1e1e] mb-3">
+                    <h2 className="font-display text-xl font-bold text-ink mb-3">
                       {pillar.title}
                     </h2>
-                    <p className="text-sm text-[#4a4a4a] leading-relaxed mb-6">
+                    <p className="text-sm text-ink-2 leading-relaxed mb-6">
                       {pillar.description}
                     </p>
                   </div>
                   {pillar.onClick ? (
                     <button
                       onClick={pillar.onClick}
-                      className="inline-flex items-center text-xs font-bold uppercase tracking-[0.14em] text-[#800000] hover:text-[#5c0000] group cursor-pointer"
+                      className="inline-flex items-center text-sm font-semibold text-accent hover:text-accent-dark group cursor-pointer"
                     >
-                      {pillar.action}
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                      <span>{pillar.action}</span>
+                      <ArrowRight className="w-4 h-4 ml-2 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform" />
                     </button>
                   ) : (
                     <a
                       href={pillar.href}
                       target={pillar.external ? "_blank" : undefined}
                       rel={pillar.external ? "noopener noreferrer" : undefined}
-                      className="inline-flex items-center text-xs font-bold uppercase tracking-[0.14em] text-[#800000] hover:text-[#5c0000] group"
+                      className="inline-flex items-center text-sm font-semibold text-accent hover:text-accent-dark group"
                     >
-                      {pillar.action}
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                      <span>{pillar.action}</span>
+                      <ArrowRight className="w-4 h-4 ml-2 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform" />
                     </a>
                   )}
                 </div>
@@ -507,25 +486,20 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Latest Updates (News & Events — Editorial 3-Column Grid) */}
-        <section id="updates" className="py-20 bg-white">
+        {/* Latest Updates */}
+        <section id="updates" className="py-20 bg-paper">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-[#e5e2dc] pb-6 mb-12 gap-4">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#800000] mb-2">
-                  Programs &amp; Announcements
-                </p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1e1e1e]">
-                  Latest Updates
-                </h2>
-              </div>
+            <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-rule pb-6 mb-12 gap-4">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
+                Latest Updates
+              </h2>
               <a
                 href="https://www.pup.edu.ph"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center text-xs font-bold uppercase tracking-[0.14em] text-[#800000] hover:underline"
+                className="inline-flex items-center text-sm font-semibold text-accent hover:underline"
               >
-                All PUP News
+                <span>All PUP news</span>
                 <ArrowRight className="w-4 h-4 ml-1.5" />
               </a>
             </div>
@@ -534,31 +508,31 @@ export default function Home() {
               {latestUpdates.map((item, index) => (
                 <article
                   key={index}
-                  className="border border-[#e5e2dc] bg-white p-7 flex flex-col justify-between hover:border-[#800000]/50 transition-colors"
+                  className="border border-rule bg-paper p-7 flex flex-col justify-between hover:border-accent/60 transition-colors"
                 >
                   <div>
                     <div className="flex items-center justify-between text-xs mb-4">
-                      <span className="font-bold uppercase tracking-[0.14em] text-[#800000]">
+                      <span className="font-semibold text-accent">
                         {item.category}
                       </span>
-                      <span className="text-[#666] inline-flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-[#c99700]" />
+                      <span className="text-muted inline-flex items-center gap-1.5">
+                        <Calendar className="w-3.5 h-3.5 text-gold" />
                         {item.date}
                       </span>
                     </div>
-                    <h3 className="font-serif text-xl font-bold text-[#1e1e1e] mb-3 leading-snug">
+                    <h3 className="font-display text-xl font-bold text-ink mb-3 leading-snug">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-[#4a4a4a] leading-relaxed">
+                    <p className="text-sm text-ink-2 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
-                  <div className="mt-6 pt-4 border-t border-[#f0ede6]">
+                  <div className="mt-6 pt-4 border-t border-rule/60">
                     <button
                       onClick={() => setShowRegistration(true)}
-                      className="text-xs font-bold uppercase tracking-[0.12em] text-[#1e1e1e] hover:text-[#800000] inline-flex items-center cursor-pointer"
+                      className="text-sm font-semibold text-ink hover:text-accent inline-flex items-center cursor-pointer"
                     >
-                      Learn More
+                      <span>Learn more</span>
                       <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
                     </button>
                   </div>
@@ -571,57 +545,50 @@ export default function Home() {
         {/* Alumni Officers Section */}
         <section
           id="officers"
-          className="py-20 bg-[#f7f6f2] border-y border-[#e5e2dc]"
+          className="py-20 bg-paper-2 border-y border-rule"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-14">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#800000] mb-2">
-                Leadership
-              </p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1e1e1e] mb-4">
+            <div className="max-w-2xl mb-14">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mb-4">
                 Alumni Officers
               </h2>
-              <div className="w-16 h-0.5 bg-[#c99700] mx-auto" />
+              <div className="w-16 h-0.5 bg-gold" />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {alumniOfficers.map((officer, index) => (
                 <div
                   key={index}
-                  className="bg-white border border-[#e5e2dc] p-8 text-center hover:border-[#800000] transition-colors"
+                  className="bg-paper border border-rule p-8 hover:border-accent transition-colors"
                 >
-                  <div className="w-24 h-24 mx-auto mb-5 rounded-full bg-[#800000] border-4 border-[#f7f6f2] outline outline-1 outline-[#c99700]/60 flex items-center justify-center">
-                    <User className="w-10 h-10 text-white/90" />
+                  <div className="w-20 h-20 mb-5 rounded-full bg-accent border-4 border-paper-2 outline outline-1 outline-gold/60 flex items-center justify-center">
+                    <User className="w-9 h-9 text-accent-ink/90" />
                   </div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#800000] mb-1.5">
-                    {officer.position}
-                  </p>
-                  <h3 className="font-serif text-lg font-bold text-[#1e1e1e] mb-1">
+                  <h3 className="font-display text-lg font-bold text-ink mb-1">
                     {officer.name}
                   </h3>
-                  <p className="text-xs text-[#666]">{officer.year}</p>
+                  <p className="text-sm font-semibold text-accent mb-1">
+                    {officer.position}
+                  </p>
+                  <p className="text-xs text-muted">{officer.year}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Our Journey Through Time (Editorial Timeline) */}
-        <section id="timeline" className="py-20 bg-white">
+        {/* Our Journey Through Time */}
+        <section id="timeline" className="py-20 bg-paper">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#800000] mb-2">
-                Heritage &amp; Milestones
-              </p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1e1e1e] mb-4">
+            <div className="max-w-2xl mb-16">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mb-4">
                 Our Journey Through Time
               </h2>
-              <div className="w-16 h-0.5 bg-[#c99700] mx-auto" />
+              <div className="w-16 h-0.5 bg-gold" />
             </div>
 
             <div className="relative">
-              {/* Vertical spine */}
-              <div className="hidden md:block absolute left-1/2 -translate-x-px top-0 bottom-0 w-px bg-[#d6d1c7]" />
+              <div className="hidden md:block absolute left-1/2 -translate-x-px top-0 bottom-0 w-px bg-rule" />
 
               <div className="space-y-10">
                 {timelineEvents.map((event, index) => {
@@ -638,28 +605,27 @@ export default function Home() {
                           isLeft ? "md:pr-8 md:text-right" : "md:pl-8 md:text-left"
                         }`}
                       >
-                        <div className="border border-[#e5e2dc] bg-[#f7f6f2] p-6 hover:border-[#800000] transition-colors">
+                        <div className="border border-rule bg-paper-2 p-6 hover:border-accent transition-colors">
                           <div
                             className={`flex items-center gap-3 mb-2 ${
                               isLeft ? "md:justify-end" : "md:justify-start"
                             }`}
                           >
-                            <span className="font-serif text-2xl font-bold text-[#800000]">
+                            <span className="font-display text-2xl font-bold text-accent num">
                               {event.year}
                             </span>
-                            <ImageIcon className="w-4 h-4 text-[#c99700]" />
+                            <ImageIcon className="w-4 h-4 text-gold" />
                           </div>
-                          <h3 className="font-serif text-lg font-bold text-[#1e1e1e] mb-2">
+                          <h3 className="font-display text-lg font-bold text-ink mb-2">
                             {event.event}
                           </h3>
-                          <p className="text-sm text-[#4a4a4a] leading-relaxed">
+                          <p className="text-sm text-ink-2 leading-relaxed">
                             {event.summary}
                           </p>
                         </div>
                       </div>
 
-                      {/* Center marker */}
-                      <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-[#800000] border-4 border-white ring-1 ring-[#c99700]" />
+                      <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-accent border-4 border-paper ring-1 ring-gold" />
                     </div>
                   );
                 })}
@@ -671,19 +637,14 @@ export default function Home() {
         {/* Batch Photos Archive */}
         <section
           id="gallery"
-          className="py-20 bg-[#f7f6f2] border-t border-[#e5e2dc]"
+          className="py-20 bg-paper-2 border-t border-rule"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-[#e5e2dc] pb-6 mb-12 gap-4">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#800000] mb-2">
-                  Class Archives
-                </p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1e1e1e]">
-                  Batch Photos
-                </h2>
-              </div>
-              <p className="text-sm text-[#4a4a4a]">
+            <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-rule pb-6 mb-12 gap-4">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
+                Batch Photos
+              </h2>
+              <p className="text-sm text-ink-2">
                 Browse memories from recent graduating classes of the College of
                 Engineering.
               </p>
@@ -694,27 +655,27 @@ export default function Home() {
                 <div
                   key={index}
                   onClick={() => setShowRegistration(true)}
-                  className="group bg-white border border-[#e5e2dc] overflow-hidden cursor-pointer hover:border-[#800000] transition-colors"
+                  className="group bg-paper border border-rule overflow-hidden cursor-pointer hover:border-accent transition-colors"
                 >
-                  <div className="h-48 bg-[#2b0000] relative flex items-center justify-center overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-br from-[#800000]/80 to-[#2b0000]/95 group-hover:scale-105 transition-transform duration-500" />
-                    <div className="relative text-center text-white">
-                      <Users className="w-10 h-10 text-[#e5c158] mx-auto mb-2" />
-                      <span className="text-xs uppercase tracking-[0.16em] text-white/85">
-                        View Class Gallery
+                  <div className="h-48 bg-accent-deep relative flex items-center justify-center overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-br from-accent/80 to-accent-deep motion-safe:group-hover:scale-105 motion-safe:transition-transform motion-safe:duration-500" />
+                    <div className="relative text-center text-accent-ink">
+                      <Users className="w-10 h-10 text-gold-soft mx-auto mb-2" />
+                      <span className="text-sm text-accent-ink/90">
+                        View class gallery
                       </span>
                     </div>
                   </div>
                   <div className="p-5 flex items-center justify-between">
                     <div>
-                      <h3 className="font-serif text-lg font-bold text-[#1e1e1e] group-hover:text-[#800000] transition-colors">
+                      <h3 className="font-display text-lg font-bold text-ink group-hover:text-accent transition-colors">
                         {batch.year}
                       </h3>
-                      <p className="text-xs text-[#666] mt-0.5">
+                      <p className="text-xs text-muted mt-0.5 num">
                         {batch.count} registered graduates
                       </p>
                     </div>
-                    <GraduationCap className="w-5 h-5 text-[#800000]/70" />
+                    <GraduationCap className="w-5 h-5 text-accent/70" />
                   </div>
                 </div>
               ))}
@@ -723,38 +684,37 @@ export default function Home() {
         </section>
 
         {/* Institutional Call-to-Action Band */}
-        <section className="bg-[#800000] text-white py-16">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#e5c158] mb-3">
-              Mula Sa Iyo, Para Sa Bayan
-            </p>
-            <h2 className="font-serif text-2xl sm:text-4xl font-bold mb-4">
-              Stay Connected with Your Fellow PUP Engineers
-            </h2>
-            <p className="text-sm sm:text-base text-[#f0e6e6] max-w-2xl mx-auto mb-8 font-light">
-              Update your alumni record to receive invitations to College of
-              Engineering reunions, career fairs, and mentorship opportunities.
-            </p>
+        <section className="bg-accent text-accent-ink py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="max-w-2xl">
+              <h2 className="font-display text-2xl sm:text-4xl font-bold mb-3">
+                Stay Connected with Your Fellow PUP Engineers
+              </h2>
+              <p className="text-sm sm:text-base text-accent-ink/90 leading-relaxed">
+                Update your alumni record to receive invitations to College of
+                Engineering reunions, career fairs, and mentorship opportunities.
+              </p>
+            </div>
             <Button
               size="lg"
               onClick={() => setShowRegistration(true)}
-              className="bg-[#c99700] hover:bg-[#b08400] text-[#1e1e1e] font-bold rounded-none px-10 py-6 text-xs uppercase tracking-[0.16em] cursor-pointer"
+              className="bg-gold hover:bg-gold-hover text-ink font-semibold rounded-none px-10 py-6 text-sm shrink-0 cursor-pointer"
             >
-              Register as an Alumnus
+              Register as an alumnus
             </Button>
           </div>
         </section>
       </main>
 
-      {/* Harvard-style Dark Institutional Footer with PUP Maroon & Gold Branding */}
+      {/* Dark Institutional Footer with PUP Gold Border */}
       <footer
         id="contact"
-        className="bg-[#1e1e1e] text-[#d4d4d4] border-t-4 border-[#c99700]"
+        className="bg-surface-dark text-surface-dark-ink border-t-4 border-gold"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             <div>
-              <div className="flex items-center space-x-3 mb-4">
+              <div className="flex items-center gap-3 mb-4">
                 <Image
                   src="/logo.png"
                   alt="PUP Logo"
@@ -763,15 +723,15 @@ export default function Home() {
                   className="shrink-0"
                 />
                 <div>
-                  <h3 className="font-display text-sm font-bold text-white uppercase tracking-wider">
+                  <h3 className="font-wordmark text-base font-bold text-accent-ink">
                     PUP Alumni Network
                   </h3>
-                  <p className="text-xs text-[#e5c158]">
+                  <p className="text-xs text-gold-soft">
                     College of Engineering
                   </p>
                 </div>
               </div>
-              <p className="text-sm text-[#b0b0b0] leading-relaxed">
+              <p className="text-sm text-surface-dark-muted leading-relaxed">
                 Connecting engineering graduates and fostering lifelong
                 relationships within the Polytechnic University of the
                 Philippines community.
@@ -779,14 +739,14 @@ export default function Home() {
             </div>
 
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-white mb-4">
-                Quick Links
+              <h4 className="text-sm font-semibold text-accent-ink mb-4">
+                Quick links
               </h4>
               <ul className="space-y-2.5 text-sm">
                 <li>
                   <a
                     href="#updates"
-                    className="hover:text-[#e5c158] transition-colors"
+                    className="hover:text-gold-soft transition-colors"
                   >
                     Programs &amp; Events
                   </a>
@@ -794,7 +754,7 @@ export default function Home() {
                 <li>
                   <a
                     href="#officers"
-                    className="hover:text-[#e5c158] transition-colors"
+                    className="hover:text-gold-soft transition-colors"
                   >
                     Alumni Officers
                   </a>
@@ -802,7 +762,7 @@ export default function Home() {
                 <li>
                   <a
                     href="#timeline"
-                    className="hover:text-[#e5c158] transition-colors"
+                    className="hover:text-gold-soft transition-colors"
                   >
                     Heritage &amp; Timeline
                   </a>
@@ -810,7 +770,7 @@ export default function Home() {
                 <li>
                   <a
                     href="#gallery"
-                    className="hover:text-[#e5c158] transition-colors"
+                    className="hover:text-gold-soft transition-colors"
                   >
                     Batch Archive
                   </a>
@@ -819,7 +779,7 @@ export default function Home() {
             </div>
 
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-white mb-4">
+              <h4 className="text-sm font-semibold text-accent-ink mb-4">
                 Resources
               </h4>
               <ul className="space-y-2.5 text-sm">
@@ -828,7 +788,7 @@ export default function Home() {
                     href="https://www.facebook.com/groups/pupalumni"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#e5c158] transition-colors"
+                    className="hover:text-gold-soft transition-colors"
                   >
                     Alumni Facebook Group
                   </a>
@@ -838,7 +798,7 @@ export default function Home() {
                     href="https://www.pup.edu.ph/layag"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#e5c158] transition-colors"
+                    className="hover:text-gold-soft transition-colors"
                   >
                     Layag Magazine
                   </a>
@@ -848,7 +808,7 @@ export default function Home() {
                     href="https://www.pup.edu.ph"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#e5c158] transition-colors"
+                    className="hover:text-gold-soft transition-colors"
                   >
                     PUP Official Website
                   </a>
@@ -856,7 +816,7 @@ export default function Home() {
                 <li>
                   <button
                     onClick={() => setShowChat(true)}
-                    className="hover:text-[#e5c158] transition-colors cursor-pointer"
+                    className="hover:text-gold-soft transition-colors cursor-pointer"
                   >
                     Alumni Support
                   </button>
@@ -865,12 +825,12 @@ export default function Home() {
             </div>
 
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-white mb-4">
+              <h4 className="text-sm font-semibold text-accent-ink mb-4">
                 Contact
               </h4>
-              <ul className="space-y-3 text-sm text-[#b0b0b0]">
+              <ul className="space-y-3 text-sm text-surface-dark-muted">
                 <li className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-[#e5c158] shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-gold-soft shrink-0 mt-0.5" />
                   <span>
                     Polytechnic University of the Philippines
                     <br />
@@ -878,10 +838,10 @@ export default function Home() {
                   </span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-[#e5c158] shrink-0" />
+                  <Mail className="w-4 h-4 text-gold-soft shrink-0" />
                   <a
                     href="mailto:alumni@pup.edu.ph"
-                    className="hover:text-white transition-colors"
+                    className="hover:text-accent-ink transition-colors"
                   >
                     alumni@pup.edu.ph
                   </a>
@@ -890,12 +850,12 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="border-t border-white/10 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8f8f8f]">
+          <div className="border-t border-rule/15 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-surface-dark-muted">
             <p>
               &copy; {new Date().getFullYear()} PUP College of Engineering
               Alumni Network. All rights reserved.
             </p>
-            <p className="text-[#e5c158]/80 font-display tracking-wider uppercase">
+            <p className="text-gold-soft font-wordmark">
               Polytechnic University of the Philippines
             </p>
           </div>
@@ -904,21 +864,21 @@ export default function Home() {
 
       {/* Alumni Registration Modal */}
       {showRegistration && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-          <div className="bg-white w-full max-w-md max-h-[90vh] overflow-y-auto border-t-4 border-[#800000] shadow-2xl">
-            <div className="p-6 border-b border-[#e5e2dc] flex items-start justify-between">
+        <div className="fixed inset-0 bg-surface-dark/70 flex items-center justify-center z-50 p-4">
+          <div className="bg-paper w-full max-w-md max-h-[90vh] overflow-y-auto border-t-4 border-accent">
+            <div className="p-6 border-b border-rule flex items-start justify-between">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#800000] mb-1">
-                  PUPCE Alumni Network
-                </p>
-                <h2 className="font-serif text-2xl font-bold text-[#1e1e1e]">
+                <h2 className="font-display text-2xl font-bold text-ink">
                   Alumni Registration
                 </h2>
+                <p className="text-xs text-muted mt-1">
+                  PUP College of Engineering Alumni Network
+                </p>
               </div>
               <button
                 onClick={() => setShowRegistration(false)}
                 aria-label="Close registration modal"
-                className="p-1 text-[#666] hover:text-[#1e1e1e] cursor-pointer"
+                className="p-1 text-muted hover:text-ink cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -968,7 +928,7 @@ export default function Home() {
                   <Label htmlFor="program">Engineering Program</Label>
                   <select
                     id="program"
-                    className="w-full h-9 px-3 border border-input bg-transparent text-sm rounded-none focus:outline-none focus:ring-1 focus:ring-[#800000]"
+                    className="w-full h-9 px-3 border border-rule bg-transparent text-sm rounded-none focus:outline-none focus:ring-1 focus:ring-accent"
                     required
                   >
                     <option value="">Select your program</option>
@@ -1011,9 +971,9 @@ export default function Home() {
                 </div>
                 <Button
                   type="submit"
-                  className="w-full bg-[#800000] hover:bg-[#5c0000] text-white rounded-none uppercase tracking-wider text-xs font-bold py-5 cursor-pointer"
+                  className="w-full bg-accent hover:bg-accent-dark text-accent-ink rounded-none text-sm font-semibold py-5 cursor-pointer"
                 >
-                  Submit Registration
+                  Submit registration
                 </Button>
               </form>
             </div>
@@ -1027,22 +987,22 @@ export default function Home() {
           <Button
             onClick={() => setShowChat(true)}
             aria-label="Open PUP Alumni Assistant"
-            className="bg-[#800000] hover:bg-[#5c0000] text-white h-13 w-13 rounded-full shadow-lg border-2 border-[#c99700] flex items-center justify-center cursor-pointer"
+            className="bg-accent hover:bg-accent-dark text-accent-ink h-13 w-13 rounded-full border-2 border-gold flex items-center justify-center cursor-pointer"
           >
             <MessageCircle className="w-6 h-6" />
           </Button>
         ) : (
-          <div className="w-88 sm:w-96 h-[480px] bg-white border border-[#e5e2dc] shadow-2xl flex flex-col">
-            <div className="bg-[#800000] text-white px-4 py-3.5 flex items-center justify-between border-b-2 border-[#c99700]">
-              <div className="flex items-center space-x-2.5">
-                <div className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center">
-                  <Bot className="w-4 h-4 text-[#e5c158]" />
+          <div className="w-88 sm:w-96 h-[480px] bg-paper border border-rule flex flex-col">
+            <div className="bg-accent text-accent-ink px-4 py-3.5 flex items-center justify-between border-b-2 border-gold">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-full bg-paper/15 flex items-center justify-center">
+                  <Bot className="w-4 h-4 text-gold-soft" />
                 </div>
                 <div>
                   <p className="text-sm font-bold leading-tight">
                     PUP Alumni Assistant
                   </p>
-                  <p className="text-[11px] text-white/75">
+                  <p className="text-xs text-accent-ink/80">
                     College of Engineering
                   </p>
                 </div>
@@ -1050,13 +1010,13 @@ export default function Home() {
               <button
                 onClick={() => setShowChat(false)}
                 aria-label="Close chat"
-                className="text-white/80 hover:text-white cursor-pointer"
+                className="text-accent-ink/80 hover:text-accent-ink cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#f7f6f2]">
+            <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-paper-2">
               {chatMessages.map((msg, index) => (
                 <div
                   key={index}
@@ -1065,15 +1025,15 @@ export default function Home() {
                   }`}
                 >
                   {msg.type === "bot" && (
-                    <div className="w-7 h-7 rounded-full bg-[#800000]/10 flex items-center justify-center shrink-0">
-                      <Bot className="w-4 h-4 text-[#800000]" />
+                    <div className="w-7 h-7 rounded-full bg-accent/10 flex items-center justify-center shrink-0">
+                      <Bot className="w-4 h-4 text-accent" />
                     </div>
                   )}
                   <div
                     className={`max-w-[78%] px-3.5 py-2.5 text-sm leading-relaxed ${
                       msg.type === "user"
-                        ? "bg-[#800000] text-white"
-                        : "bg-white border border-[#e5e2dc] text-[#1e1e1e]"
+                        ? "bg-accent text-accent-ink"
+                        : "bg-paper border border-rule text-ink"
                     }`}
                   >
                     {msg.message}
@@ -1082,7 +1042,7 @@ export default function Home() {
               ))}
             </div>
 
-            <div className="p-3 border-t border-[#e5e2dc] bg-white flex gap-2">
+            <div className="p-3 border-t border-rule bg-paper flex gap-2">
               <Input
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
@@ -1093,7 +1053,7 @@ export default function Home() {
               <Button
                 onClick={handleChatSend}
                 size="icon"
-                className="bg-[#800000] hover:bg-[#5c0000] text-white rounded-none cursor-pointer"
+                className="bg-accent hover:bg-accent-dark text-accent-ink rounded-none cursor-pointer"
               >
                 <Send className="w-4 h-4" />
               </Button>
