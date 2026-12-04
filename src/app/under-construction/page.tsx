@@ -21,17 +21,17 @@ export default function UnderConstructionPage() {
     <div className="min-h-screen bg-paper text-ink flex flex-col">
       {/* PUP Maroon Utility Top Bar */}
       <div className="bg-accent text-accent-ink text-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-end">
+        <div className="max-w-[1140px] mx-auto px-4 sm:px-6 h-8 flex items-center justify-end">
           <div className="flex items-stretch h-full">
             <Link
               href="/under-construction"
-              className="bg-accent-dark hover:bg-accent-deep px-5 flex items-center border-r border-accent-ink/15 transition-colors font-medium"
+              className="bg-accent-dark hover:bg-accent-deep px-4 flex items-center border-r border-accent-ink/15 transition-colors"
             >
               Community login
             </Link>
             <Link
               href="/under-construction"
-              className="bg-accent-dark hover:bg-accent-deep px-5 flex items-center transition-colors font-medium"
+              className="bg-accent-dark hover:bg-accent-deep px-4 flex items-center transition-colors"
             >
               Register
             </Link>
@@ -41,26 +41,26 @@ export default function UnderConstructionPage() {
 
       {/* Primary Header */}
       <header className="bg-paper border-b border-rule">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
+        <div className="max-w-[1140px] mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-6">
           <Link href="/" className="flex items-center gap-3 shrink-0">
             <Image
               src="/logo.png"
               alt="Polytechnic University of the Philippines Seal"
-              width={44}
-              height={44}
+              width={38}
+              height={38}
               className="shrink-0"
             />
             <div className="leading-tight">
-              <p className="font-wordmark text-base font-bold text-ink">
+              <p className="font-wordmark text-base font-normal text-ink">
                 PUP Alumni
               </p>
-              <p className="text-xs text-ink-2">College of Engineering</p>
+              <p className="text-xs text-muted">College of Engineering</p>
             </div>
           </Link>
 
           <nav
             aria-label="Primary"
-            className="hidden lg:flex items-center gap-6 text-sm font-semibold text-ink"
+            className="hidden lg:flex items-center gap-6 text-xs font-semibold text-ink-2"
           >
             {navItems.map((item) => (
               <Link
@@ -76,9 +76,9 @@ export default function UnderConstructionPage() {
       </header>
 
       {/* Dark Title Banner */}
-      <section className="bg-surface-dark text-accent-ink">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-accent-ink">
+      <section className="bg-surface-darker text-accent-ink">
+        <div className="max-w-[1140px] mx-auto px-4 sm:px-6 py-10 sm:py-12">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-accent-ink">
             Under Construction
           </h1>
         </div>
