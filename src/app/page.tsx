@@ -15,8 +15,6 @@ import { Input } from "@/components/ui/input";
 import {
   Bot,
   GraduationCap,
-  Mail,
-  MapPin,
   Menu,
   MessageCircle,
   Send,
@@ -584,84 +582,19 @@ export default function Home() {
         </section>
       </main>
 
-      {/* Dark Institutional Footer with PUP Gold Border */}
+      {/* Deep Charcoal 3-Column Footer */}
       <footer
         id="contact"
         className="bg-surface-darker text-surface-dark-ink border-t-4 border-gold"
       >
         <div className="max-w-[1140px] mx-auto px-4 sm:px-6 py-14">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             <div>
-              <div className="flex items-center gap-3 mb-4">
-                <Image
-                  src="/logo.png"
-                  alt="PUP Logo"
-                  width={44}
-                  height={44}
-                  className="shrink-0"
-                />
-                <div>
-                  <h3 className="font-wordmark text-base font-bold text-accent-ink">
-                    PUP Alumni Network
-                  </h3>
-                  <p className="text-xs text-gold-soft">
-                    College of Engineering
-                  </p>
-                </div>
-              </div>
-              <p className="text-sm text-surface-dark-muted leading-relaxed">
-                Connecting engineering graduates and fostering lifelong
-                relationships within the Polytechnic University of the
-                Philippines community.
-              </p>
-            </div>
-
-            <div>
-              <h4 className="text-sm font-semibold text-accent-ink mb-4">
-                Quick links
-              </h4>
-              <ul className="space-y-2.5 text-sm">
-                <li>
-                  <Link
-                    href="/under-construction"
-                    className="hover:text-gold-soft transition-colors"
-                  >
-                    Giving
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/under-construction"
-                    className="hover:text-gold-soft transition-colors"
-                  >
-                    Programs &amp; Events
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/under-construction"
-                    className="hover:text-gold-soft transition-colors"
-                  >
-                    Alumni Officers
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/under-construction"
-                    className="hover:text-gold-soft transition-colors"
-                  >
-                    Batch Archive
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="text-sm font-semibold text-accent-ink mb-4">
-                Resources
-              </h4>
-              <ul className="space-y-2.5 text-sm">
-                <li>
+              <h2 className="font-display text-base font-bold text-accent-ink mb-4">
+                Connect
+              </h2>
+              <ul className="divide-y divide-rule/15 text-xs text-surface-dark-muted">
+                <li className="py-2.5">
                   <a
                     href="https://www.facebook.com/groups/pupalumni"
                     target="_blank"
@@ -671,7 +604,7 @@ export default function Home() {
                     Alumni Facebook Group
                   </a>
                 </li>
-                <li>
+                <li className="py-2.5">
                   <a
                     href="https://www.pup.edu.ph/layag"
                     target="_blank"
@@ -681,7 +614,7 @@ export default function Home() {
                     Layag Magazine
                   </a>
                 </li>
-                <li>
+                <li className="py-2.5">
                   <a
                     href="https://www.pup.edu.ph"
                     target="_blank"
@@ -691,51 +624,60 @@ export default function Home() {
                     PUP Official Website
                   </a>
                 </li>
-                <li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="font-display text-base font-bold text-accent-ink mb-4">
+                Get Help
+              </h2>
+              <ul className="divide-y divide-rule/15 text-xs text-surface-dark-muted">
+                <li className="py-2.5">
+                  <a
+                    href="mailto:alumni@pup.edu.ph"
+                    className="hover:text-gold-soft transition-colors"
+                  >
+                    Contact the Alumni Desk (alumni@pup.edu.ph)
+                  </a>
+                </li>
+                <li className="py-2.5">
+                  <Link
+                    href="/under-construction"
+                    className="hover:text-gold-soft transition-colors"
+                  >
+                    Alumni Registration
+                  </Link>
+                </li>
+                <li className="py-2.5">
                   <button
                     onClick={() => setShowChat(true)}
                     className="hover:text-gold-soft transition-colors cursor-pointer"
                   >
-                    Alumni Support
+                    Open Alumni Assistant
                   </button>
                 </li>
               </ul>
             </div>
 
             <div>
-              <h4 className="text-sm font-semibold text-accent-ink mb-4">
-                Contact
-              </h4>
-              <ul className="space-y-3 text-sm text-surface-dark-muted">
-                <li className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-gold-soft shrink-0 mt-0.5" />
-                  <span>
-                    Polytechnic University of the Philippines
-                    <br />
-                    College of Engineering, Sta. Mesa, Manila
-                  </span>
+              <h2 className="font-display text-base font-bold text-accent-ink mb-4">
+                About This Site
+              </h2>
+              <ul className="divide-y divide-rule/15 text-xs text-surface-dark-muted">
+                <li className="py-2.5">
+                  <span>Polytechnic University of the Philippines</span>
                 </li>
-                <li className="flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-gold-soft shrink-0" />
-                  <a
-                    href="mailto:alumni@pup.edu.ph"
-                    className="hover:text-accent-ink transition-colors"
-                  >
-                    alumni@pup.edu.ph
-                  </a>
+                <li className="py-2.5">
+                  <span>College of Engineering, Sta. Mesa, Manila</span>
+                </li>
+                <li className="py-2.5">
+                  <span>
+                    &copy; {new Date().getFullYear()} PUP College of Engineering
+                    Alumni Network
+                  </span>
                 </li>
               </ul>
             </div>
-          </div>
-
-          <div className="border-t border-rule/15 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-surface-dark-muted">
-            <p>
-              &copy; {new Date().getFullYear()} PUP College of Engineering
-              Alumni Network. All rights reserved.
-            </p>
-            <p className="text-gold-soft font-wordmark">
-              Polytechnic University of the Philippines
-            </p>
           </div>
         </div>
       </footer>
